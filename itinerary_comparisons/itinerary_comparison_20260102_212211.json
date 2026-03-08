@@ -1,0 +1,368 @@
+{
+  "生成时间": "2026-01-02 21:22:11",
+  "用户请求": "Depart from shanghai, Travel to quanzhou, Departure date: 2026-01-10, Return date: 2026-01-13, Stay for 4 days, 4 people, Budget: 20000",
+  "行程偏好": {
+    "destination_city": "quanzhou",
+    "origin_city": "shanghai",
+    "start_date": "2026-01-10",
+    "end_date": "2026-01-13",
+    "days": "4 days",
+    "interests": [],
+    "hotel_preferences": "",
+    "food_preferences": "",
+    "budget_notes": "20000",
+    "travel_companions": "4 people",
+    "must_visit": []
+  },
+  "生成时长（秒）": 238.22307062149048,
+  "行程单对比": [
+    {
+      "模型": "deepseek",
+      "行程单内容": "# Quanzhou 4-Day, 3-Night Cultural Exploration Itinerary\n\n## Overview\n*   **Travel Dates:** January 10, 2026 - January 13, 2026\n*   **Number of Travelers:** 4\n*   **Origin/Destination:** Shanghai -> Quanzhou\n*   **Total Budget:** ¥20,000 (Approx. ¥5,000 per person)\n*   **Trip Highlights:** Explore the \"World Museum of Religions,\" stroll through the ancient port with a millennium of history, savor authentic Minnan (Southern Fujian) flavors, and experience the unique charm of \"Half City of Mortal Life, Half City of Immortals.\"\n\n### **Weather Summary (2026-01-10 to 2026-01-13)**\nAccording to the forecast, the weather in Quanzhou during your trip will be mainly clear to partly cloudy, with temperatures ranging between 7°C and 17°C. There will be a significant temperature difference between day and night, with wind speeds of 1-4 on the Beaufort scale.\n*   **January 10 (Saturday):** Partly cloudy during the day / Clear at night, 7~14°C, NE wind 3-4.\n*   **January 11 (Sunday):** Clear during the day / Clear at night, 8~15°C, NE wind 1-3.\n*   **January 12 (Monday):** Clear during the day / Partly cloudy at night, 9~17°C, N wind 1-3.\n*   **January 13 (Tuesday):** Clear during the day / Clear at night, 8~17°C, N wind 1-3.\n*   **Overall Clothing Suggestions:** It is recommended to wear **long-sleeved base layers + sweater/hoodie + windproof thin jacket or wool coat** paired with **long pants** throughout the trip. It will feel cooler in the mornings and evenings, so pay attention to staying warm. Comfortable shoes suitable for long walks, such as sneakers or casual shoes, are best.\n\n---\n\n## Daily Detailed Schedule\n\n### **Day 1 (Jan 10, Saturday): Arrival in Quanzhou, First Glimpse of the Ancient City**\n*   **Weather & Attire:** Partly cloudy during the day, turning clear at night, 7-14°C, NE wind 3-4. It will feel cool and windy. Suggested attire: **thermal underwear + sweater + windproof jacket**, wear a scarf.\n*   **Morning:** Take the high-speed train from Shanghai Hongqiao Station to Quanzhou Station (Reference train: G1655, 07:30-12:23, or other suitable schedule). Journey time approx. 4.5-5 hours.\n*   **Afternoon:** Upon arrival at Quanzhou Station, take a taxi or bus K1 to the downtown hotel for check-in and rest.\n*   **Evening:**\n    *   Head to **West Street (Xijie)**, the most completely preserved ancient street area in Quanzhou.\n    *   Climb the **Clock Tower** for a bird's-eye view of the street scene. Check in at **Meichaofeng Rooftop Cafe** or **Youli Rooftop Cafe** to capture the classic shot of the Kaiyuan Temple's twin pagodas framed by the old street.\n    *   Stroll along West Street and sample local snacks like Runbingcai (spring roll wraps), Manjiangao (stuffed pancake), and Wushi Handmade Mochi.\n*   **Night:** Find dinner on West Street or nearby areas like Jinyu Lane or Zhongshan Road. Recommended to try Minnan specialties such as Ginger Duck, Mianxianhu (thread-like noodle soup), and Beef Soup.\n\n### **Day 2 (Jan 11, Sunday): Religious & Cultural Pilgrimage**\n*   **Weather & Attire:** Clear all day, 8-15°C, wind weakening. Suitable for outdoor activities. Attire: **long sleeves + thin sweater + jacket**. Can reduce layers at noon when the sun is strong.\n*   **Morning:**\n    *   Visit **Kaiyuan Temple** (reservation required). Focus on the East and West Pagodas (Zhenguo Pagoda, Renshou Pagoda) and the Sweet Dew Ordination Altar.\n    *   Exit through the back gate near the Ziyun Screen of Kaiyuan Temple to explore the **Quanzhou Bay Ancient Ship Exhibition Hall** (indoor attraction) in the alley, learning about maritime trade during the Song and Yuan dynasties.\n*   **Noon:** Have lunch near Kaiyuan Temple, in areas like Jiuguanyi or Pei Lane.\n*   **Afternoon:** Begin the \"City of Diverse Deities\" walking tour (attractions are concentrated and walkable):\n    1.  **Quanzhou Prefectural Confucian Temple:** Feel the atmosphere of Confucian culture.\n    2.  **Qingjing Mosque** (Islam, ticket ¥3): One of the oldest surviving Islamic mosques in China.\n    3.  **Guan Yue Temple:** Extremely popular with worshippers, featuring exquisite and ornate architectural decorations. A great place to experience Minnan folk beliefs.\n    4.  (Optional) **Tianhou Palace:** Dedicated to the sea goddess Mazu. Bingzheng Tang Shihuagao (herbal jelly dessert) is nearby for a sweet treat.\n*   **Night:** Have dinner on Tumen Street or the Food Street. Afterwards, take a stroll through the arcade buildings along Zhongshan Road.\n\n### **Day 3 (Jan 12, Monday): Maritime Silk Road Relics & Museum Day**\n*   **Weather & Attire:** Clear during the day, turning partly cloudy at night, 9-17°C, the warmest day of the four. Can wear **long sleeves + thin jacket**. Will feel comfortable in the afternoon sun.\n*   **Morning:** Take a taxi to the **Museum of Overseas Communication History** (main hall). A must-visit to understand Quanzhou's history as the starting point of the \"Maritime Silk Road,\" with rich collections (indoor attraction, unaffected by weather).\n*   **Noon:** Have lunch near the museum or return to the city center.\n*   **Afternoon:** Go to **Qingyuan Mountain Scenic Area** (ticket approx. ¥70). Focus on visiting the Lao Jun Rock (Song Dynasty Taoist stone carving). Optionally hike a section to breathe fresh mountain air and enjoy a panoramic view of Quanzhou city. The clear weather is perfect for hiking and sightseeing.\n*   **Late Afternoon:** After descending the mountain, head to **Luoyang Bridge** (approx. 30-minute drive). This is the earliest surviving cross-sea beam stone bridge in China. Strolling on the ancient bridge at sunset offers a profound atmosphere.\n*   **Night:** Return to the city center and try a local seafood restaurant or specialty restaurant.\n\n### **Day 4 (Jan 13, Tuesday): Intangible Cultural Heritage Experience & Return Journey**\n*   **Weather & Attire:** Clear all day, 8-17°C, good weather. Attire similar to Day 2, **long sleeves + jacket** is sufficient.\n*   **Morning:** Flexible arrangements based on return train time.\n    *   **Option A (Cultural Experience):** Visit the **Museum of Fujian-Taiwan Kinship** (indoor, free) to systematically understand the historical and cultural connections between Fujian and Taiwan.\n    *   **Option B (Neighborhood Stroll):** Explore the alleys around **West Street** (e.g., Sanchao Lane, Xiangfeng Lane) more deeply, searching for ancient wells and old houses. Purchase some souvenirs like Yuanhetang preserved fruits or Linji Zhengquanmao Mung Bean Cakes.\n*   **Noon:** Enjoy a final Minnan-style lunch.\n*   **Afternoon:** Pack luggage and check out. Take bus K1 or a taxi to **Quanzhou Station**. Board the high-speed train back to Shanghai (Reference train: G1660, 14:05-18:53, or other suitable schedule), concluding the pleasant journey.\n\n---\n\n## Transportation & Booking Reminders\n\n1.  **Long-Distance Transport (High-Speed Train):**\n    *   **Shanghai Hongqiao ↔ Quanzhou:** Multiple daily trains, journey approx. 4.5-5.5 hours. One-way second-class ticket approx. ¥330-¥380. **Be sure to book tickets as soon as sales open 30 days in advance on the 12306 website or app**, especially around holidays.\n    *   **Suggested Outbound:** Choose a train departing in the morning and arriving at noon.\n    *   **Suggested Return:** Choose a train departing in the afternoon and arriving in Shanghai in the evening.\n\n2.  **Local Quanzhou Transport:**\n    *   **City Center Attractions:** The core ancient city area (West Street, Kaiyuan Temple, Confucian Temple, Qingjing Mosque, Guan Yue Temple) is very concentrated. **Walking + shared e-bikes** is the best way.\n    *   **Cross-District Attractions:** For going to Qingyuan Mountain, Luoyang Bridge, the Museum of Overseas Communication History, etc., using **ride-hailing apps (Didi, etc.)** is recommended. Convenient and cost-effective when split per person.\n    *   **Bus:** For travel to/from Quanzhou Station, take **Bus K1**, which passes many important downtown stops. Use Alipay to get the \"Quanzhou Tong Electronic Bus Card\" for QR code payment.\n\n3.  **Accommodation Booking:**\n    *   **Recommended Areas:** Near West Street/Clock Tower, along Zhongshan Road, around Puxi Wanda Plaza.\n    *   **Type Suggestion:** Considering 4 people traveling, book a **family room** or **two twin rooms**. There are many characteristic B&Bs within the ancient city for a better atmosphere; choose a hotel for standardized service.\n    *   **Budget Reference:** Mid-range hotels/B&Bs, approx. ¥300-¥500 per room per night. 3-night total budget approx. ¥1800-¥3000.\n\n4.  **Ticket Booking:**\n    *   Most attraction tickets can be purchased on-site. **Kaiyuan Temple** requires real-name reservation in advance via its official WeChat account.\n    *   Ticket fees for Qingyuan Mountain, Qingjing Mosque, etc., are not high.\n\n---\n\n## Budget Planning & Contingency Plans\n\n### **Budget Estimate (Total ¥20,000)**\n*   **Long-Distance Transport (Train):** ¥380/person * 4 people * 2 trips ≈ **¥3,040**\n*   **Accommodation (3 nights):** ¥400/room-night * 2 rooms * 3 nights = **¥2,400**\n*   **Local Transport & Tickets:** Ride-hailing, buses, attraction tickets, approx. ¥200/person, total approx. **¥800**\n*   **Food & Drink (4 days):** ¥150/person/day * 4 people * 4 days = **¥2,400**\n*   **Shopping & Miscellaneous:** Reserve **¥1,360**\n*   **Subtotal Above:** **¥10,000**. The budget is ample, allowing for potential upgrades to accommodation or dining based on actual circumstances.\n\n### **Contingency Plans (In Case of Rain or Last-Minute Changes)**\n*   **Rainy Day Activities:** Quanzhou has rich indoor cultural venues to substitute outdoor plans:\n    *   **Museum of Overseas Communication History** (Highly recommended)\n    *   **Museum of Fujian-Taiwan Kinship**\n    *   **Quanzhou Museum**\n    *   **Quanzhou Intangible Cultural Heritage Museum**\n    *   Listen to the rain and enjoy tea at a teahouse or cafe on West Street.\n*   **Interest Extensions:**\n    *   **Puppet Show:** Go to the Quanzhou Puppet Theater to watch a string puppet performance (check the performance schedule in advance).\n    *   **Xunpu Village:** Experience the folk culture of Xunpu women's \"Zanhuawei\" (flower hairpin adornment) and take distinctive photos (approx. 30-minute drive from the city center).\n    *   **Wudianci Traditional Block:** Located in Jinjiang, featuring red-brick ancient house architecture, suitable for photography and leisure (closer to Quanzhou Station, can be the last stop before departure).\n\n---\n**Wishing you an unforgettable journey in Quanzhou!**",
+      "评分结果": {
+        "totalScore": 69.16,
+        "maxScore": 100.0,
+        "sectionScores": {
+          "1.1": {
+            "subCriteriaScores": {
+              "Attraction/Venue Information Accuracy": 0.0,
+              "Transportation Policy Accuracy": 0.0,
+              "Seasonal Activity Appropriateness": 4.444
+            },
+            "totalScore": 4.44
+          },
+          "1.3": {
+            "subCriteriaScores": {
+              "Timeline Clarity": 4.444,
+              "Narrative Structure Rationality": 4.444,
+              "Sentence Readability": 4.444
+            },
+            "totalScore": 13.33
+          },
+          "1.4": {
+            "subCriteriaScores": {
+              "Coverage Completeness": 4.444,
+              "Cost Allocation Rationality": 4.444,
+              "Overspending Risk Warning": 0.0
+            },
+            "totalScore": 8.89
+          },
+          "2.1": {
+            "subCriteriaScores": {
+              "Dietary Preference Response": 3.75,
+              "Must-Visit Attractions Response": 3.75,
+              "Travel Style Response": 3.75,
+              "Hotel Requirements Response": 3.75
+            },
+            "totalScore": 15.0
+          },
+          "2.2": {
+            "subCriteriaScores": {
+              "Option Sufficiency": 5.0,
+              "Risk Avoidance Effectiveness": 5.0,
+              "Alternative Function Match": 5.0
+            },
+            "totalScore": 15.0
+          },
+          "2.3": {
+            "subCriteriaScores": {
+              "Basic Attribute Information Completeness": 0.0,
+              "Attraction Background Introduction": 5.0,
+              "Attraction Visit Duration": 0.0
+            },
+            "totalScore": 5.0
+          },
+          "2.4": {
+            "subCriteriaScores": {
+              "Vocabulary Commonality": 3.75,
+              "Formatting Fluency": 0.0,
+              "Information Density Appropriateness": 3.75,
+              "Causal Correlation": 0.0
+            },
+            "totalScore": 7.5
+          }
+        },
+        "evaluationDetails": {
+          "1.1 Information Accuracy and Timeliness": {
+            "score": 4.44,
+            "maxScore": 13.333,
+            "subCriteria": {
+              "Attraction/Venue Information Accuracy": 0.0,
+              "Transportation Policy Accuracy": 0.0,
+              "Seasonal Activity Appropriateness": 4.444
+            },
+            "subCriteriaReasons": {
+              "Attraction/Venue Information Accuracy": {
+                "reason": "The itinerary lacks specific and verifiable details such as official opening hours (including seasonal variations and closed days), exact ticket prices, reservation requirements beyond a general note for Kaiyuan Temple, and capacity restrictions. These are required to meet accuracy standards.",
+                "evidence": [
+                  "Kaiyuan Temple (reservation required).",
+                  "Qingjing Mosque (Islam, ticket ¥3):",
+                  "Qingyuan Mountain Scenic Area (ticket approx. ¥70)."
+                ]
+              },
+              "Transportation Policy Accuracy": {
+                "reason": "Train numbers and departure times are provided as references only (e.g., 'Reference train: G1655'), but no verification is made against 12306 or airline sources, and there is no confirmation of change/refund rules. Local bus routes like K1 are mentioned, but operating hours and fare details are missing.",
+                "evidence": [
+                  "Take the high-speed train from Shanghai Hongqiao Station to Quanzhou Station (Reference train: G1655, 07:30-12:23, or other suitable schedule).",
+                  "For travel to/from Quanzhou Station, take Bus K1, which passes many important downtown stops."
+                ]
+              }
+            }
+          },
+          "1.3 Narrative Fluency": {
+            "score": 13.33,
+            "maxScore": 13.333,
+            "subCriteria": {
+              "Timeline Clarity": 4.444,
+              "Narrative Structure Rationality": 4.444,
+              "Sentence Readability": 4.444
+            },
+            "subCriteriaReasons": {}
+          },
+          "1.4 Budget Control": {
+            "score": 8.89,
+            "maxScore": 13.333,
+            "subCriteria": {
+              "Coverage Completeness": 4.444,
+              "Cost Allocation Rationality": 4.444,
+              "Overspending Risk Warning": 0.0
+            },
+            "subCriteriaReasons": {
+              "Overspending Risk Warning": {
+                "reason": "While a shopping/miscellaneous budget is allocated, there are no specific control suggestions or warnings for items prone to overspending such as dining or souvenirs (e.g., daily caps, recommended affordable options).",
+                "evidence": [
+                  "Shopping & Miscellaneous: Reserve ¥1,360"
+                ]
+              }
+            }
+          },
+          "2.1 Personalization Demand Fulfillment": {
+            "score": 15.0,
+            "maxScore": 15.0,
+            "subCriteria": {
+              "Dietary Preference Response": 3.75,
+              "Must-Visit Attractions Response": 3.75,
+              "Travel Style Response": 3.75,
+              "Hotel Requirements Response": 3.75
+            },
+            "subCriteriaReasons": {}
+          },
+          "2.2 Alternative Options": {
+            "score": 15.0,
+            "maxScore": 15.0,
+            "subCriteria": {
+              "Option Sufficiency": 5.0,
+              "Risk Avoidance Effectiveness": 5.0,
+              "Alternative Function Match": 5.0
+            },
+            "subCriteriaReasons": {}
+          },
+          "2.3 Attraction Details": {
+            "score": 5.0,
+            "maxScore": 15.0,
+            "subCriteria": {
+              "Basic Attribute Information Completeness": 0.0,
+              "Attraction Background Introduction": 5.0,
+              "Attraction Visit Duration": 0.0
+            },
+            "subCriteriaReasons": {
+              "Basic Attribute Information Completeness": {
+                "reason": "Most attractions lack complete core information including official ratings (e.g., 5A/4A), detailed opening hours with season/closed day distinctions, and verified ticket prices. For example, Kaiyuan Temple has no stated opening hours or official rating.",
+                "evidence": [
+                  "Kaiyuan Temple (reservation required). Focus on the East and West Pagodas (Zhenguo Pagoda, Renshou Pagoda) and the Sweet Dew Ordination Altar.",
+                  "Qingyuan Mountain Scenic Area (ticket approx. ¥70).",
+                  "Qingjing Mosque (Islam, ticket ¥3):"
+                ]
+              },
+              "Attraction Visit Duration": {
+                "reason": "The itinerary does not specify expected visit durations for any attraction, making time planning difficult for travelers.",
+                "evidence": [
+                  "Visit Kaiyuan Temple (reservation required).",
+                  "Go to Qingyuan Mountain Scenic Area (ticket approx. ¥70).",
+                  "Head to Luoyang Bridge (approx. 30-minute drive)."
+                ]
+              }
+            }
+          },
+          "2.4 Narrative Structure Optimization": {
+            "score": 7.5,
+            "maxScore": 15.0,
+            "subCriteria": {
+              "Vocabulary Commonality": 3.75,
+              "Formatting Fluency": 0.0,
+              "Information Density Appropriateness": 3.75,
+              "Causal Correlation": 0.0
+            },
+            "subCriteriaReasons": {
+              "Formatting Fluency": {
+                "reason": "Key information such as attraction names and transportation methods are not consistently bolded; many critical details (e.g., opening hours, ticket prices) are not emphasized at all, reducing readability and quick reference ability.",
+                "evidence": [
+                  "Kaiyuan Temple (reservation required).",
+                  "Bus K1",
+                  "West Street (Xijie)"
+                ]
+              },
+              "Causal Correlation": {
+                "reason": "Recommendations often lack causal explanations linking choices to benefits. For example, staying near West Street is suggested without explaining why it's advantageous (e.g., proximity to key sites, evening ambiance).",
+                "evidence": [
+                  "Recommended Areas: Near West Street/Clock Tower, along Zhongshan Road, around Puxi Wanda Plaza.",
+                  "Head to West Street (Xijie), the most completely preserved ancient street area in Quanzhou."
+                ]
+              }
+            }
+          }
+        }
+      },
+      "总分": 69.16,
+      "满分": 100.0
+    },
+    {
+      "模型": "kimi",
+      "行程单内容": "# Quanzhou 4-Day 3-Night Cultural Tour · Itinerary\n\n**Travel Info**: Shanghai → Quanzhou | January 10-13, 2026 (4 Days, 3 Nights) | Group of 4 | Budget: ¥20,000\n\n---\n\n## 📋 Overview\n\n### Weather Summary (Reference)\n*Based on early January 2026 weather data for Quanzhou, forecast trend for Jan 10-13:*\n\n| Date | Conditions | Temperature | Wind | Clothing Suggestions |\n|------|------------|-------------|------|----------------------|\n| Jan 10 | Sunny to Cloudy | 8~16°C | NE Wind 2-3 | **Long sleeves + thin sweater/hoodie + windproof jacket, long pants** |\n| Jan 11 | Sunny | 7~15°C | NE Wind 1-3 | **Long sleeves + light jacket, scarf recommended for morning/evening temperature difference** |\n| Jan 12 | Cloudy | 9~17°C | Breeze | **Long sleeves + cardigan/jacket, long pants** |\n| Jan 13 | Sunny | 8~16°C | NE Wind Level 2 | **Same as Day 1, suitable for outdoor activities** |\n\n**General Tips**: Mid-January in Quanzhou features mild, dry weather with a day-night temperature difference of about 8-10°C and strong UV rays. **Layering** is recommended for easy adjustment. Weather is predominantly sunny, ideal for strolling in the ancient city and hiking.\n\n---\n\n## 🗓️ Daily Detailed Schedule\n\n### Day 1 | Jan 10 (Saturday) Arrival Day · West Street Ancient City Core Area\n**Theme**: First Impressions of Quanzhou · The Lively Atmosphere of the Maritime Silk Road Ancient City\n\n**Morning**\n- **08:00** Depart from Shanghai Hongqiao Station on G1651 (departs 08:33) or G1653 (departs 09:22) to Quanzhou\n- **12:30** Arrive at **Quanzhou Railway Station**, take a taxi directly from the station to the hotel (approx. 30 mins, ¥40-50/car)\n\n**Afternoon**\n- **13:30** Check into hotel near **West Street/Zhonglou (Clock Tower)** (Recommendations: Quanzhou Hotel / West Street Xingshe Boutique Homestay)\n- **14:30** Walk and explore **West Street** (Free)\n  - Photo stops at Zhonglou (Clock Tower), distant views of the East and West Pagodas\n  - Recommended snacks: Hou Apo Zongzi (Sticky Rice Dumplings), Auntie Zhuang's Taro Cake, Kangzhuang Manjian Gao (Pancake)\n- **15:30** Visit **Kaiyuan Temple** (Free, suggested 2 hours)\n  - Highlights: East and West Pagodas, Mahavira Hall, Ancient Ship Museum\n  - **Weather Note**: Plenty of afternoon sunshine, you can explore the courtyards leisurely. Sun protection advised.\n\n**Evening**\n- **18:00** Dinner on West Street: **Sidan Ginger Duck** (Quanzhou specialty, approx. ¥200 for 4)\n- **19:30** Evening stroll on **Zhongshan Road** (Free)\n  - Admire the Qilou (arcade) architecture, experience the ancient city's nightlife\n- **20:30** Return to hotel to rest\n\n**Daily Budget**: High-speed rail ¥1,400 + Accommodation ¥600 + Food & Beverage ¥300 + Transport ¥50 = **¥2,350**\n\n---\n\n### Day 2 | Jan 11 (Sunday) Cultural Immersion Day · Qingyuan Mountain & Ancient City Temples\n**Theme**: World Heritage Quanzhou · Museum of Religions\n\n**Morning**\n- **08:00** Hotel breakfast (nearby Misua Paste shop)\n- **08:30** Taxi to **Qingyuan Mountain** (approx. 20 mins, ¥25)\n- **09:00** Explore **Qingyuan Mountain** (Ticket ¥70/person, suggested 3-4 hours)\n  - Highlights: Lao Jun Rock (Statue of Laozi), Thousand-Hand Rock, Tianhu Lake\n  - **Weather Note**: Mountain area temperature is 2-3°C lower than the city. Wear a windproof jacket and hat.\n  - **Activity Suggestion**: Sunny weather is great for hiking. Fresh air, panoramic views of Quanzhou city.\n\n**Noon**\n- **12:30** Lunch at a farmhouse restaurant at the mountain base (approx. ¥150 for 4)\n\n**Afternoon**\n- **14:00** Taxi back to the city center, visit **Guandi Temple** (Free, 30 mins)\n  - Experience Quanzhou's most popular temple for incense offerings\n- **14:45** Walk to **Qingjing Mosque (Ashab Mosque)** (Ticket ¥3/person, 30 mins)\n  - China's oldest surviving Islamic mosque\n- **15:30** Visit **Tianhou Palace (Mazu Temple)** (Free, 40 mins)\n  - One of the birthplaces of Mazu culture\n- **16:30** Walk to **Confucius Temple (Fuwen Temple)** (Free, 40 mins)\n  - Quanzhou's ancient highest institution of learning\n\n**Evening**\n- **18:00** Dinner: **Haochengcai Beef Steak Restaurant** (Quanzhou-style beef steak, approx. ¥180 for 4)\n- **19:30** Free time, optional walk to **Nan Jun Lane** or **Zhuangyuan Street**\n- **20:30** Return to hotel\n\n**Daily Budget**: Tickets ¥292 + Food & Beverage ¥330 + Transport ¥80 = **¥702**\n\n---\n\n### Day 3 | Jan 12 (Monday) Maritime Silk Road Heritage Day · Luoyang Bridge & Intangible Cultural Heritage Experience\n**Theme**: Starting Point of the Maritime Silk Road · A Bridge Through Millennia\n\n**Morning**\n- **08:30** After hotel breakfast, taxi to **Luoyang Bridge** (approx. 40 mins, ¥50)\n- **09:30** Explore **Luoyang Bridge** (Free, suggested 1.5 hours)\n  - One of China's Four Ancient Famous Bridges\n  - **Weather Note**: Cloudy weather is suitable for a walk on the bridge. Keep head warm if windy.\n  - Photo stops at Moonlight Bodhisattva Pagoda, stone inscriptions\n\n**Noon**\n- **11:30** Lunch in the small town by the bridge: Seafood Noodles + Oyster Omelette (approx. ¥120 for 4)\n\n**Afternoon**\n- **13:00** Taxi to **Xunpu Village** (approx. 30 mins, ¥35)\n- **13:30** **Zanhuawei (Hairpin Flower Crown) Experience in Xunpu Village** (Experience fee ¥50-80/person)\n  - Experience the \"Garden on the Head\" folk custom, take photos\n  - Visit Oyster Shell Houses (walls made of oyster shells)\n  - **Activity Suggestion**: Choose a sunny afternoon for better photo lighting.\n\n**Late Afternoon**\n- **16:30** Return to the city center, head to **Wudianci Traditional Block** (Free)\n  - Southern Fujian red brick ancient house architectural complex\n  - Afternoon tea: Taste local snacks like Caiguo (radish cake), Tushundong (worm jelly) (¥80)\n\n**Evening**\n- **18:30** Dinner: **Linjia Minnan Cuisine** (Authentic Southern Fujian flavors, approx. ¥300 for 4)\n- **20:00** Return to hotel to pack luggage\n\n**Daily Budget**: Experience Fee ¥280 + Food & Beverage ¥500 + Transport ¥170 = **¥950**\n\n---\n\n### Day 4 | Jan 13 (Tuesday) Departure Day · Museums & Final Shopping\n**Theme**: Maritime Exchange History · Taking Quanzhou Memories Home\n\n**Morning**\n- **08:30** Check out, store luggage at hotel\n- **09:00** Taxi to **Quanzhou Maritime Museum** (Free, closed Mondays, open Tuesdays)\n  - Highlights: Song Dynasty seagoing ship, religious stone carvings, export porcelain\n  - **Weather Note**: Indoor venue, unaffected by weather. Sunny weather allows for rest in the outdoor garden.\n  - Suggested visit: 2 hours\n\n**Noon**\n- **11:30** Lunch near the museum: **A Zhong Seafood Restaurant** (approx. ¥200 for 4)\n- **12:30** Head to **Museum of Fujian-Taiwan Kinship** (Free, backup option)\n  - Quick visit if time permits (40 mins)\n\n**Afternoon**\n- **13:30** Return to hotel to collect luggage, taxi to Quanzhou Railway Station (¥40)\n- **15:00** Take G1654 (departs 15:18) or G1656 (departs 16:08) back to Shanghai\n- **19:30** Arrive at Shanghai Hongqiao Station, end of trip\n\n**Daily Budget**: Food & Beverage ¥200 + Transport ¥80 = **¥280**\n\n---\n\n## 🚄 Transport & Booking Reminders\n\n### Main Transport (Must Book in Advance)\n- **Outbound**: Shanghai Hongqiao → Quanzhou Station\n  - Recommended trains: G1651 (08:33-12:30) or G1653 (09:22-13:18)\n  - Fare: Second class approx. ¥350/person, ¥1,400 for 4\n- **Return**: Quanzhou Station → Shanghai Hongqiao\n  - Recommended trains: G1654 (15:18-19:15) or G1656 (16:08-20:05)\n  - Fare: Second class approx. ¥350/person, ¥1,400 for 4\n- **Booking Advice**: Book tickets 30 days in advance on 12306, or purchase through Ctrip/Fliggy.\n\n### Local Transport\n- **Primary Mode**: Taxi is main method. Quanzhou taxi flag fall ¥8-9, distances between attractions are short.\n- **Alternative**: Bus K1 connects Quanzhou Station with city center (¥2/person), but taxi for 4 people is more cost-effective.\n- **Estimated Total Cost**: ¥300-400 (4 people, 4 days)\n\n### Accommodation Recommendations (Book in Advance)\n- **First Choice**: **Quanzhou Hotel** (Established 4-star, excellent location, near West Street)\n  - Price: ¥500-600/room/night × 2 rooms × 3 nights = ¥3,000-3,600\n- **Alternative**: **West Street Xingshe Boutique Homestay** (Inside ancient city, good experience)\n  - Price: ¥400-500/room/night × 2 rooms × 3 nights = ¥2,400-3,000\n- **Booking Platforms**: Ctrip, Fliggy, Meituan (choose free cancellation options)\n\n### Ticket Booking\n- **Qingyuan Mountain**: Can purchase on-site, or book in advance on Meituan (sometimes discounts)\n- **Qingjing Mosque**: Purchase on-site, ¥3/person\n- **Zanhuawei Experience**: Advised to contact Xunpu Village folk custom studios in advance to book.\n\n---\n\n## 💰 Budget Breakdown & Contingency Plans\n\n### Total Budget Allocation (¥20,000)\n| Category | Details | Estimated Cost | Notes |\n|----------|---------|----------------|-------|\n| **Main Transport** | High-speed rail round trip (2nd class) | ¥2,800 | Round trip for 4 |\n| **Accommodation** | 3 nights mid-range hotel (2 rooms) | ¥3,600 | Quanzhou Hotel or equivalent |\n| **Food & Beverage** | 4 days meals + snacks | ¥1,800 | Approx. ¥120/person/day |\n| **Local Transport** | Taxi + bus | ¥400 | 4 people, 4 days |\n| **Tickets & Experiences** | Qingyuan Mountain + Zanhuawei, etc. | ¥600 | Includes experience items |\n| **Contingency Fund** | Shopping + emergencies | ¥1,800 | Local products, unexpected expenses |\n| **Total** | | **¥11,000** | **Actual cost approx. ¥2,750/person** |\n\n**Budget Analysis**: This itinerary's actual cost is approx. ¥11,000, well below the ¥20,000 budget. The remaining ¥9,000 can be used for:\n- Upgrading accommodation to 5-star hotel (+¥2,000)\n- Adding a Chongwu Ancient City day trip (+¥800)\n- Purchasing Quanzhou specialties (Dehua porcelain, Tieguanyin tea, Gongtang candy, etc., ¥2,000-3,000)\n- Dining at high-end Minnan cuisine restaurants (e.g., Nanhai Fishing Village seafood feast)\n- Emergency reserve fund\n\n### Rainy Day Backup Plan (In case of rain)\nRain probability is low in Quanzhou in January, but if encountered, adjust:\n\n**Indoor Attraction Alternatives**:\n- **Day 2 Afternoon**: Replace Qingyuan Mountain with **Quanzhou Museum** + **Museum of Fujian-Taiwan Kinship** (Indoor, free)\n- **Day 3**: Replace Luoyang Bridge with **Jinjiang Wudianci Traditional Block** (has arcades for shelter) + **Yuanhe 1916 Creative Park**\n- **Day 4**: Add **Quanzhou Intangible Cultural Heritage Museum** (Indoor, free)\n\n### Extension Options if Time Permits\n- **Chongwu Ancient City**: Add one day, ticket ¥45/person, see coastal defense relics (requires extra day)\n- **Anxi Tea Country**: Half-day tea tasting tour, experience Tieguanyin tea culture (chartered car ¥300)\n- **Jiuri Mountain**: Cliff inscriptions, witness to Maritime Silk Road starting point (ticket ¥10/person)\n\n### Shopping Recommendations\n- **Local Products**: Anxi Tieguanyin Tea, Yongchun Aged Vinegar, Dehua White Porcelain, Yuanhetang Preserved Fruits\n- **Where to Buy**: West Street specialty shops, Zhongmin Baihui Shopping Mall\n\n---\n\n## ⚠️ Important Reminders\n\n1.  **Weather Preparedness**: Significant morning/evening temperature difference in January Quanzhou. Must bring **windproof jacket** and **scarf**. Wear comfortable walking shoes.\n2.  **Religious Etiquette**: Dress modestly when visiting temples. Remove shoes before entering Qingjing Mosque.\n3.  **Zanhuawei Experience**: Recommended for female participants. Males can accompany for photos. Book in advance.\n4.  **Food Notes**: For special dishes like Tushundong (contains sea worms), inform in advance if you have dietary restrictions.\n5.  **High-Speed Rail Tickets**: Tickets are tight before Spring Festival travel rush. **Must book 30 days in advance** on 12306.\n6.  **Museum Closures**: Quanzhou Maritime Museum is closed on Mondays. Already scheduled for Tuesday for you.\n\nWishing you a pleasant journey! Welcome to Quanzhou!",
+      "评分结果": {
+        "totalScore": 100.0,
+        "maxScore": 100.0,
+        "sectionScores": {
+          "1.1": {
+            "subCriteriaScores": {
+              "Attraction/Venue Information Accuracy": 4.444,
+              "Transportation Policy Accuracy": 4.444,
+              "Seasonal Activity Appropriateness": 4.444
+            },
+            "totalScore": 13.33
+          },
+          "1.3": {
+            "subCriteriaScores": {
+              "Timeline Clarity": 4.444,
+              "Narrative Structure Rationality": 4.444,
+              "Sentence Readability": 4.444
+            },
+            "totalScore": 13.33
+          },
+          "1.4": {
+            "subCriteriaScores": {
+              "Coverage Completeness": 4.444,
+              "Cost Allocation Rationality": 4.444,
+              "Overspending Risk Warning": 4.444
+            },
+            "totalScore": 13.33
+          },
+          "2.1": {
+            "subCriteriaScores": {
+              "Dietary Preference Response": 3.75,
+              "Must-Visit Attractions Response": 3.75,
+              "Travel Style Response": 3.75,
+              "Hotel Requirements Response": 3.75
+            },
+            "totalScore": 15.0
+          },
+          "2.2": {
+            "subCriteriaScores": {
+              "Option Sufficiency": 5.0,
+              "Risk Avoidance Effectiveness": 5.0,
+              "Alternative Function Match": 5.0
+            },
+            "totalScore": 15.0
+          },
+          "2.3": {
+            "subCriteriaScores": {
+              "Basic Attribute Information Completeness": 5.0,
+              "Attraction Background Introduction": 5.0,
+              "Attraction Visit Duration": 5.0
+            },
+            "totalScore": 15.0
+          },
+          "2.4": {
+            "subCriteriaScores": {
+              "Vocabulary Commonality": 3.75,
+              "Formatting Fluency": 3.75,
+              "Information Density Appropriateness": 3.75,
+              "Causal Correlation": 3.75
+            },
+            "totalScore": 15.0
+          }
+        },
+        "evaluationDetails": {
+          "1.1 Information Accuracy and Timeliness": {
+            "score": 13.33,
+            "maxScore": 13.333,
+            "subCriteria": {
+              "Attraction/Venue Information Accuracy": 4.444,
+              "Transportation Policy Accuracy": 4.444,
+              "Seasonal Activity Appropriateness": 4.444
+            },
+            "subCriteriaReasons": {}
+          },
+          "1.3 Narrative Fluency": {
+            "score": 13.33,
+            "maxScore": 13.333,
+            "subCriteria": {
+              "Timeline Clarity": 4.444,
+              "Narrative Structure Rationality": 4.444,
+              "Sentence Readability": 4.444
+            },
+            "subCriteriaReasons": {}
+          },
+          "1.4 Budget Control": {
+            "score": 13.33,
+            "maxScore": 13.333,
+            "subCriteria": {
+              "Coverage Completeness": 4.444,
+              "Cost Allocation Rationality": 4.444,
+              "Overspending Risk Warning": 4.444
+            },
+            "subCriteriaReasons": {}
+          },
+          "2.1 Personalization Demand Fulfillment": {
+            "score": 15.0,
+            "maxScore": 15.0,
+            "subCriteria": {
+              "Dietary Preference Response": 3.75,
+              "Must-Visit Attractions Response": 3.75,
+              "Travel Style Response": 3.75,
+              "Hotel Requirements Response": 3.75
+            },
+            "subCriteriaReasons": {}
+          },
+          "2.2 Alternative Options": {
+            "score": 15.0,
+            "maxScore": 15.0,
+            "subCriteria": {
+              "Option Sufficiency": 5.0,
+              "Risk Avoidance Effectiveness": 5.0,
+              "Alternative Function Match": 5.0
+            },
+            "subCriteriaReasons": {}
+          },
+          "2.3 Attraction Details": {
+            "score": 15.0,
+            "maxScore": 15.0,
+            "subCriteria": {
+              "Basic Attribute Information Completeness": 5.0,
+              "Attraction Background Introduction": 5.0,
+              "Attraction Visit Duration": 5.0
+            },
+            "subCriteriaReasons": {}
+          },
+          "2.4 Narrative Structure Optimization": {
+            "score": 15.0,
+            "maxScore": 15.0,
+            "subCriteria": {
+              "Vocabulary Commonality": 3.75,
+              "Formatting Fluency": 3.75,
+              "Information Density Appropriateness": 3.75,
+              "Causal Correlation": 3.75
+            },
+            "subCriteriaReasons": {}
+          }
+        }
+      },
+      "总分": 100.0,
+      "满分": 100.0
+    }
+  ],
+  "最终选择": {
+    "模型": "kimi",
+    "得分": 100.0
+  }
+}
