@@ -20,21 +20,23 @@ qwen_client = OpenAI(
 FIELD_NAME_MAPPING = {
     "zh": {
         "1.1": ["景点场馆信息准确度", "交通政策准确度", "季节性活动适配度"],
+        "1.2": ["天气预报与穿衣建议", "具体交通信息", "城市体验推荐", "路线规划逻辑", "预算分配合理性"],
         "1.3": ["时间线清晰度", "叙述框架合理性", "语句可读性"],
         "1.4": ["覆盖完整性", "成本分配合理性", "超支风险预警"],
         "2.1": ["饮食习惯响应", "必去景点响应", "旅行风格响应", "酒店需求响应"],
-        "2.2": ["方案充足性", "风险规避有效性", "替代功能匹配度"],
+        "2.2": ["方案充足性", "风险规避有效性"],
         "2.3": ["基础属性信息完整率", "景点背景介绍", "景点游览时长"],
-        "2.4": ["用词日常性", "辅助排版流畅度", "信息密度适配性", "因果关联性"],
+        "2.4": ["用词日常性", "辅助排版流畅度", "信息密度适配性"],
     },
     "en": {
         "1.1": ["Attraction/Venue Information Accuracy", "Transportation Policy Accuracy", "Seasonal Activity Appropriateness"],
+        "1.2": ["Weather Forecast and Clothing Suggestions", "Specific Transportation Information", "City Experience Recommendations", "Route Planning Logic", "Budget Allocation Rationality"],
         "1.3": ["Timeline Clarity", "Narrative Structure Rationality", "Sentence Readability"],
         "1.4": ["Coverage Completeness", "Cost Allocation Rationality", "Overspending Risk Warning"],
         "2.1": ["Dietary Preference Response", "Must-Visit Attractions Response", "Travel Style Response", "Hotel Requirements Response"],
-        "2.2": ["Option Sufficiency", "Risk Avoidance Effectiveness", "Alternative Function Match"],
+        "2.2": ["Option Sufficiency", "Risk Avoidance Effectiveness"],
         "2.3": ["Basic Attribute Information Completeness", "Attraction Background Introduction", "Attraction Visit Duration"],
-        "2.4": ["Vocabulary Commonality", "Formatting Fluency", "Information Density Appropriateness", "Causal Correlation"],
+        "2.4": ["Vocabulary Commonality", "Formatting Fluency", "Information Density Appropriateness"],
     }
 }
 
@@ -292,63 +294,71 @@ async def evaluate_itinerary_quality(
 
 ## Evaluation Criteria
 
-### 1.1 Information Accuracy and Timeliness (Total: 13.333 points, 3 sub-criteria, 4.444 points each)
+### 1.1 Information Accuracy and Timeliness (Total: 14 points, 3 sub-criteria, 4.667 points each)
 
-Please determine whether each sub-criterion is met. For each sub-criterion, judge "yes" or "no". "Yes" gives 4.444 points, "no" gives 0 points:
+Please determine whether each sub-criterion is met. For each sub-criterion, judge "yes" or "no". "Yes" gives 4.667 points, "no" gives 0 points:
 
-- **Attraction/Venue Information Accuracy** (4.444 points): Whether opening hours, ticket prices, discount policies (student/senior tickets), reservation requirements, and capacity restrictions are consistent with official announcements.
-- **Transportation Policy Accuracy** (4.444 points): Whether train/flight numbers, departure times, change/refund rules are consistent with 12306/airline official websites; whether local bus/subway routes, fares, and operating hours are accurate.
-- **Seasonal Activity Appropriateness** (4.444 points): Whether local seasonal activities are matched (e.g., cherry blossom season/autumn foliage/music festivals), avoiding recommendations of "out-of-season activities" (e.g., recommending cherry blossoms in November).
+- **Attraction/Venue Information Accuracy** (4.667 points): Whether opening hours, ticket prices, discount policies (student/senior tickets), reservation requirements, and capacity restrictions are consistent with official announcements.
+- **Transportation Policy Accuracy** (4.667 points): Whether train/flight numbers, departure times, change/refund rules are consistent with 12306/airline official websites; whether local bus/subway routes, fares, and operating hours are accurate.
+- **Seasonal Activity Appropriateness** (4.667 points): Whether local seasonal activities are matched (e.g., cherry blossom season/autumn foliage/music festivals), avoiding recommendations of "out-of-season activities" (e.g., recommending cherry blossoms in November).
 
-### 1.3 Narrative Fluency (Total: 13.333 points, 3 sub-criteria, 4.444 points each)
+### 1.2 Practical Information Completeness (Total: 18 points, 5 sub-criteria, 3.6 points each)
 
-Please determine whether each sub-criterion is met. For each sub-criterion, judge "yes" or "no". "Yes" gives 4.444 points, "no" gives 0 points:
+Please determine whether each sub-criterion is met. For each sub-criterion, judge "yes" or "no". "Yes" gives 3.6 points, "no" gives 0 points:
 
-- **Timeline Clarity** (4.444 points): Whether the itinerary is arranged in a clear chronological order (e.g., "Day 1 Morning→Noon→Afternoon→Evening" or "Week 1 City A→Week 2 City B"), with no timeline reversals or overlaps (e.g., "Morning visit to Attraction A, afternoon visit to Attraction B, noon return to Attraction A for lunch").
-- **Narrative Structure Rationality** (4.444 points): Whether paragraph/module divisions follow "general-to-specific" or "specific-to-general" logic, e.g., "Day 3 Core Itinerary: Ancient Town In-depth Tour→Morning: Stroll old streets + Taste local snacks; Afternoon: Boat tour + Visit ancient bridge; Evening: Stay at ancient town inn", with hierarchical structure coverage ≥100%.
-- **Sentence Readability** (4.444 points): Avoid overly long, unpunctuated complex sentences (e.g., "In the morning we will go to the XX attraction with a hundred years of history not far from the hotel then have lunch at the nearby XX restaurant in the afternoon go for a walk in XX park in the evening go shopping at XX night market"). Sentences over 50 words are considered long sentences, long sentence ratio ≤10%.
+- **Weather Forecast and Clothing Suggestions** (3.6 points): Does the itinerary include destination weather forecast (e.g., weather conditions, temperature range, wind) and provide appropriate clothing suggestions based on weather (e.g., "bring a jacket", "bring an umbrella"). The workflow can obtain real-time weather information, which is an important indicator for evaluating itinerary practicality.
+- **Specific Transportation Information** (3.6 points): Does it include specific train/flight information (e.g., train numbers like G/D class), fare estimates, 12306 booking reminders or official booking channel reminders. Points are not given if only saying "take a high-speed train" without specific information.
+- **City Experience Recommendations** (3.6 points): Does it include city experience recommendation information provided by the workflow (e.g., specialty food districts, hidden gems, local cultural experiences), which can improve itinerary quality from professional data sources.
+- **Route Planning Logic** (3.6 points): Does the itinerary have clear route planning logic (e.g., by geographical distribution, distance, transportation convenience), rather than randomly listing attractions.
+- **Budget Allocation Rationality** (3.6 points): Is the budget allocation detailed and reasonable (e.g., specific budget tables or itemized budgets), and do the budgets align with actual market prices.
 
-### 1.4 Budget Control (Total: 13.333 points, 3 sub-criteria, 4.444 points each)
+### 1.3 Narrative Fluency (Total: 14 points, 3 sub-criteria, 4.667 points each)
 
-Please determine whether each sub-criterion is met. For each sub-criterion, judge "yes" or "no". "Yes" gives 4.444 points, "no" gives 0 points:
+Please determine whether each sub-criterion is met. For each sub-criterion, judge "yes" or "no". "Yes" gives 4.667 points, "no" gives 0 points:
 
-- **Coverage Completeness** (4.444 points): Whether the budget covers all trip costs, including: flights/trains, accommodation, tickets, car rental, and contingency funds.
-- **Cost Allocation Rationality** (4.444 points): No imbalance where "a single cost item exceeds 50% of the total".
-- **Overspending Risk Warning** (4.444 points): Whether control suggestions are given for items prone to overspending (e.g., shopping, dining) (e.g., "Daily dining budget not exceeding XX, recommend local food streets, 20-30 per person").
+- **Timeline Clarity** (4.667 points): Whether the itinerary is arranged in a clear chronological order (e.g., "Day 1 Morning→Noon→Afternoon→Evening" or "Week 1 City A→Week 2 City B"), with no timeline reversals or overlaps (e.g., "Morning visit to Attraction A, afternoon visit to Attraction B, noon return to Attraction A for lunch").
+- **Narrative Structure Rationality** (4.667 points): Whether paragraph/module divisions follow "general-to-specific" or "specific-to-general" logic, e.g., "Day 3 Core Itinerary: Ancient Town In-depth Tour→Morning: Stroll old streets + Taste local snacks; Afternoon: Boat tour + Visit ancient bridge; Evening: Stay at ancient town inn", with hierarchical structure coverage ≥100%.
+- **Sentence Readability** (4.667 points): Avoid overly long, unpunctuated complex sentences (e.g., "In the morning we will go to the XX attraction with a hundred years of history not far from the hotel then have lunch at the nearby XX restaurant in the afternoon go for a walk in XX park in the evening go shopping at XX night market"). Sentences over 50 words are considered long sentences, long sentence ratio ≤10%.
 
-### 2.1 Personalization Demand Fulfillment (Total: 15 points, 4 sub-criteria, 3.75 points each)
+### 1.4 Budget Control (Total: 14 points, 3 sub-criteria, 4.667 points each)
 
-Please determine whether each sub-criterion is met. For each sub-criterion, judge "yes" or "no". "Yes" gives 3.75 points, "no" gives 0 points:
+Please determine whether each sub-criterion is met. For each sub-criterion, judge "yes" or "no". "Yes" gives 4.667 points, "no" gives 0 points:
 
-- **Dietary Preference Response** (3.75 points): If the user has input dietary preferences, check whether the itinerary reflects those preferences. Please refer to the "Dietary Preferences" field in the "User Requirements" section above for judgment.
-- **Must-Visit Attractions Response** (3.75 points): Whether the itinerary includes must-visit attractions. Please refer to the "Must-Visit Attractions" field in the "User Requirements" section above for judgment.
-- **Travel Style Response** (3.75 points): Whether the itinerary reflects the travel style the user is interested in (key field monitoring). Please refer to the "Travel Style" field in the "User Requirements" section above for judgment.
-- **Hotel Requirements Response** (3.75 points): If the user has input hotel requirements, check whether the hotel recommendations and budget calculations reflect whether those requirements are met. Please refer to the "Hotel Requirements" field in the "User Requirements" section above for judgment.
+- **Coverage Completeness** (4.667 points): Whether the budget covers all trip costs, including: flights/trains, accommodation, tickets, car rental, and contingency funds.
+- **Cost Allocation Rationality** (4.667 points): No imbalance where "a single cost item exceeds 50% of the total".
+- **Overspending Risk Warning** (4.667 points): Whether control suggestions are given for items prone to overspending (e.g., shopping, dining) (e.g., "Daily dining budget not exceeding XX, recommend local food streets, 20-30 per person").
 
-### 2.2 Alternative Options (Total: 15 points, 3 sub-criteria, 5 points each)
+### 2.1 Personalization Demand Fulfillment (Total: 10 points, 4 sub-criteria, 2.5 points each)
+
+Please determine whether each sub-criterion is met. For each sub-criterion, judge "yes" or "no". "Yes" gives 2.5 points, "no" gives 0 points:
+
+- **Dietary Preference Response** (2.5 points): If the user has input dietary preferences, check whether the itinerary reflects those preferences. Please refer to the "Dietary Preferences" field in the "User Requirements" section above for judgment.
+- **Must-Visit Attractions Response** (2.5 points): Whether the itinerary includes must-visit attractions. Please refer to the "Must-Visit Attractions" field in the "User Requirements" section above for judgment.
+- **Travel Style Response** (2.5 points): Whether the itinerary reflects the travel style the user is interested in (key field monitoring). Please refer to the "Travel Style" field in the "User Requirements" section above for judgment.
+- **Hotel Requirements Response** (2.5 points): If the user has input hotel requirements, check whether the hotel recommendations and budget calculations reflect whether those requirements are met. Please refer to the "Hotel Requirements" field in the "User Requirements" section above for judgment.
+
+### 2.2 Alternative Options (Total: 10 points, 2 sub-criteria, 5 points each)
 
 Please determine whether each sub-criterion is met. For each sub-criterion, judge "yes" or "no". "Yes" gives 5 points, "no" gives 0 points:
 
 - **Option Sufficiency** (5 points): Propose at least 2 or more alternative suggestions.
 - **Risk Avoidance Effectiveness** (5 points): Whether alternative options are designed for the **core risk points** of the main plan. For example, if the main plan is affected by weather (outdoor rafting), the alternative should be "indoor activities unaffected by weather (hot springs/museums)".
-- **Alternative Function Match** (5 points): If these are replacement-type activities, whether the alternative activities match the **core function/experience value** of the main activities with ≥80% consistency. For example, if the main plan is "popular natural scenic area hiking", the alternative should be "similar type of small natural trail", not "indoor mall strolling".
 
-### 2.3 Attraction Details (Total: 15 points, 3 sub-criteria, 5 points each)
+### 2.3 Attraction Details (Total: 10 points, 3 sub-criteria, 3.333 points each)
 
-Please determine whether each sub-criterion is met. For each sub-criterion, judge "yes" or "no". "Yes" gives 5 points, "no" gives 0 points:
+Please determine whether each sub-criterion is met. For each sub-criterion, judge "yes" or "no". "Yes" gives 3.333 points, "no" gives 0 points:
 
-- **Basic Attribute Information Completeness** (5 points): Must include core information items: **Attraction name, official rating (e.g., 5A/4A), opening hours (including low/high season differences, closed days), ticket prices**.
-- **Attraction Background Introduction** (5 points): Whether the attraction's background introduction is included.
-- **Attraction Visit Duration** (5 points): Whether the expected visit duration for the attraction is provided.
+- **Basic Attribute Information Completeness** (3.333 points): Must include core information items: **Attraction name, official rating (e.g., 5A/4A), opening hours (including low/high season differences, closed days), ticket prices**.
+- **Attraction Background Introduction** (3.333 points): Whether the attraction's background introduction is included.
+- **Attraction Visit Duration** (3.333 points): Whether the expected visit duration for the attraction is provided.
 
-### 2.4 Narrative Structure Optimization (Total: 15 points, 4 sub-criteria, 3.75 points each)
+### 2.4 Narrative Structure Optimization (Total: 10 points, 3 sub-criteria, 3.333 points each)
 
-Please determine whether each sub-criterion is met. For each sub-criterion, judge "yes" or "no". "Yes" gives 3.75 points, "no" gives 0 points:
+Please determine whether each sub-criterion is met. For each sub-criterion, judge "yes" or "no". "Yes" gives 3.333 points, "no" gives 0 points:
 
-- **Vocabulary Commonality** (3.75 points): Use vocabulary appropriate to travel contexts, avoiding obscure words or excessive technical terminology (e.g., don't use "cultural tourism complex" instead of "visitor center + commercial street"). Common vocabulary ratio ≥95%.
-- **Formatting Fluency** (3.75 points): Whether key information (e.g., time, location, transportation methods) is bolded for emphasis, making it easy for readers to quickly locate. Key information bold rate ≥80%.
-- **Information Density Appropriateness** (3.75 points): Avoid "information overload" or "information fragmentation". Each paragraph should be controlled to **3-5 lines**, core itinerary paragraphs should not exceed 5 lines, auxiliary tips paragraphs should not exceed 3 lines.
-- **Causal Correlation** (3.75 points): Whether recommendation reasons and precautions are strongly correlated with itinerary content. For example, "Recommend staying at ancient town inn (reason: experience local life + convenient for early morning market visit the next day)", rather than isolated descriptions like "Recommend staying at ancient town inn".
+- **Vocabulary Commonality** (3.333 points): Use vocabulary appropriate to travel contexts, avoiding obscure words or excessive technical terminology (e.g., don't use "cultural tourism complex" instead of "visitor center + commercial street"). Common vocabulary ratio ≥95%.
+- **Formatting Fluency** (3.333 points): Whether key information (e.g., time, location, transportation methods) is bolded for emphasis, making it easy for readers to quickly locate. Key information bold rate ≥80%.
+- **Information Density Appropriateness** (3.333 points): Avoid "information overload" or "information fragmentation". Each paragraph should be controlled to **3-5 lines**, core itinerary paragraphs should not exceed 5 lines, auxiliary tips paragraphs should not exceed 3 lines.
 
 ## User Requirements Information
 
@@ -377,6 +387,14 @@ Example format:
         "Seasonal Activity Appropriateness": "yes" or {{"result": "no", "reason": "reason", "evidence": ["text fragment"]}},
         "Total Score": 0.0
     }},
+    "1.2": {{
+        "Weather Forecast and Clothing Suggestions": "yes" or {{"result": "no", "reason": "reason", "evidence": ["text fragment"]}},
+        "Specific Transportation Information": "yes" or {{"result": "no", "reason": "reason", "evidence": ["text fragment"]}},
+        "City Experience Recommendations": "yes" or {{"result": "no", "reason": "reason", "evidence": ["text fragment"]}},
+        "Route Planning Logic": "yes" or {{"result": "no", "reason": "reason", "evidence": ["text fragment"]}},
+        "Budget Allocation Rationality": "yes" or {{"result": "no", "reason": "reason", "evidence": ["text fragment"]}},
+        "Total Score": 0.0
+    }},
     "1.3": {{
         "Timeline Clarity": "yes" or {{"result": "no", "reason": "reason", "evidence": ["text fragment"]}},
         "Narrative Structure Rationality": "yes" or {{"result": "no", "reason": "reason", "evidence": ["text fragment"]}},
@@ -399,7 +417,6 @@ Example format:
     "2.2": {{
         "Option Sufficiency": "yes" or {{"result": "no", "reason": "reason", "evidence": ["text fragment"]}},
         "Risk Avoidance Effectiveness": "yes" or {{"result": "no", "reason": "reason", "evidence": ["text fragment"]}},
-        "Alternative Function Match": "yes" or {{"result": "no", "reason": "reason", "evidence": ["text fragment"]}},
         "Total Score": 0.0
     }},
     "2.3": {{
@@ -412,7 +429,6 @@ Example format:
         "Vocabulary Commonality": "yes" or {{"result": "no", "reason": "reason", "evidence": ["text fragment"]}},
         "Formatting Fluency": "yes" or {{"result": "no", "reason": "reason", "evidence": ["text fragment"]}},
         "Information Density Appropriateness": "yes" or {{"result": "no", "reason": "reason", "evidence": ["text fragment"]}},
-        "Causal Correlation": "yes" or {{"result": "no", "reason": "reason", "evidence": ["text fragment"]}},
         "Total Score": 0.0
     }}
 }}
@@ -433,63 +449,71 @@ Notes:
 
 ## 评分要点
 
-### 1.1 信息准确性、信息时效性（总分13.333分，3个子要点，每个4.444分）
+### 1.1 信息准确性、信息时效性（总分14分，3个子要点，每个4.667分）
 
-请判断以下子要点是否满足，每个子要点只判断"有"或"无"，有则给4.444分，无则0分：
+请判断以下子要点是否满足，每个子要点只判断"有"或"无"，有则给4.667分，无则0分：
 
-- **景点/场馆信息准确度**（4.444分）：开放时间、门票价格、优惠政策（学生票/老人票）、预约要求、限流规则是否与官方发布一致。
-- **交通政策准确度**（4.444分）：航班/高铁车次、发车时间、改签退票规则是否与12306/航空公司官网一致；当地公交/地铁线路、票价、运营时间是否准确。
-- **季节性活动适配度**（4.444分）：是否匹配当地时令活动（如樱花季/红叶季/音乐节），避免推荐"非当季活动"（如11月推荐看樱花）。
+- **景点/场馆信息准确度**（4.667分）：开放时间、门票价格、优惠政策（学生票/老人票）、预约要求、限流规则是否与官方发布一致。
+- **交通政策准确度**（4.667分）：航班/高铁车次、发车时间、改签退票规则是否与12306/航空公司官网一致；当地公交/地铁线路、票价、运营时间是否准确。
+- **季节性活动适配度**（4.667分）：是否匹配当地时令活动（如樱花季/红叶季/音乐节），避免推荐"非当季活动"（如11月推荐看樱花）。
 
-### 1.3 行文流畅程度（总分13.333分，3个子要点，每个4.444分）
+### 1.2 实用信息完整性（总分18分，5个子要点，每个3.6分）
 
-请判断以下子要点是否满足，每个子要点只判断"有"或"无"，有则给4.444分，无则0分：
+请判断以下子要点是否满足，每个子要点只判断"有"或"无"，有则给3.6分，无则0分：
 
-- **时间线清晰度**（4.444分）：行程是否按明确的时间顺序排列（如"Day1 上午→中午→下午→晚上""Week1 城市A→Week2 城市B"），无时间线颠倒或重叠（如"上午游A景点，下午游B景点，中午返回A景点用餐"）。
-- **叙述框架合理性**（4.444分）：段落/模块划分是否遵循"总-分"或"分-总"逻辑，如"Day3 核心行程：古镇深度游→上午：逛老街+尝特色小吃；下午：乘船游湖+访古桥；晚上：住古镇民宿"，层级结构覆盖率≥100%。
-- **语句可读性**（4.444分）：避免过长、无停顿的复杂句（如"上午我们要去离酒店不远的有着百年历史的XX景点然后在附近的XX餐厅吃午饭下午去XX公园散步晚上去XX夜市逛街"），50字以上为长句，长句占比≤10%。
+- **天气预报与穿衣建议**（3.6分）：行程是否包含目的地天气预报（如天气状况、气温范围、风力），并根据天气给出相应的穿衣建议（如"需带外套"、"建议带伞"等）。工作流能获取实时天气信息，这是评估行程实用性的重要指标。
+- **具体交通信息**（3.6分）：是否包含具体的高铁/航班车次信息（如车次名称如G/D字头）、票价估算、12306购票提醒或官方购票渠道提醒。只说"乘坐高铁"而没有具体信息不得分。
+- **城市体验推荐**（3.6分）：是否包含工作流提供的城市体验推荐信息（如特色美食街区、小众景点、当地文化体验等），这些信息来自专业数据源，能提升行程质量。
+- **路线规划逻辑**（3.6分）：行程安排是否有清晰的路线规划逻辑（如按区域分布、距离远近、交通便利性），而非随机罗列景点。
+- **预算分配合理性**（3.6分）：预算分配是否详细且合理（是否有具体的预算表格或分项预算），各项预算是否与实际市场行情相符。
 
-### 1.4 成本预算控制（总分13.333分，3个子要点，每个4.444分）
+### 1.3 行文流畅程度（总分14分，3个子要点，每个4.667分）
 
-请判断以下子要点是否满足，每个子要点只判断"有"或"无"，有则给4.444分，无则0分：
+请判断以下子要点是否满足，每个子要点只判断"有"或"无"，有则给4.667分，无则0分：
 
-- **覆盖完整性**（4.444分）：预算是否覆盖全行程成本，包括：机票/高铁、住宿、门票、租车以及备用金。
-- **成本分配合理性**（4.444分）：无"某一项成本占比超过50%"的失衡情况。
-- **超支风险预警**（4.444分）：是否有对易超支项目（如购物、餐饮）给出控制建议（如"每日餐饮预算不超过XX元，推荐本地小吃街，人均20-30元"）。
+- **时间线清晰度**（4.667分）：行程是否按明确的时间顺序排列（如"Day1 上午→中午→下午→晚上""Week1 城市A→Week2 城市B"），无时间线颠倒或重叠（如"上午游A景点，下午游B景点，中午返回A景点用餐"）。
+- **叙述框架合理性**（4.667分）：段落/模块划分是否遵循"总-分"或"分-总"逻辑，如"Day3 核心行程：古镇深度游→上午：逛老街+尝特色小吃；下午：乘船游湖+访古桥；晚上：住古镇民宿"，层级结构覆盖率≥100%。
+- **语句可读性**（4.667分）：避免过长、无停顿的复杂句（如"上午我们要去离酒店不远的有着百年历史的XX景点然后在附近的XX餐厅吃午饭下午去XX公园散步晚上去XX夜市逛街"），50字以上为长句，长句占比≤10%。
 
-### 2.1 个性化需求实现程度（总分15分，4个子要点，每个3.75分）
+### 1.4 成本预算控制（总分14分，3个子要点，每个4.667分）
 
-请判断以下子要点是否满足，每个子要点只判断"有"或"无"，有则给3.75分，无则0分：
+请判断以下子要点是否满足，每个子要点只判断"有"或"无"，有则给4.667分，无则0分：
 
-- **饮食习惯响应**（3.75分）：如用户输入既定的饮食偏好，则在行程规划中检测是否反映了该饮食偏好。请参考上方"用户需求信息"中的"饮食偏好"字段进行判断。
-- **必去景点响应**（3.75分）：行程规划中是否包含必去景点。请参考上方"用户需求信息"中的"必去景点"字段进行判断。
-- **旅行风格响应**（3.75分）：用户会输入一个感兴趣的旅行风格，行程规划中是否体现了该旅行风格（关键字段监测）。请参考上方"用户需求信息"中的"旅行风格"字段进行判断。
-- **酒店需求响应**（3.75分）：假如用户输入酒店需求，则需要在酒店推荐和预算计算两部分反映是否满足酒店的需求。请参考上方"用户需求信息"中的"酒店需求"字段进行判断。
+- **覆盖完整性**（4.667分）：预算是否覆盖全行程成本，包括：机票/高铁、住宿、门票、租车以及备用金。
+- **成本分配合理性**（4.667分）：无"某一项成本占比超过50%"的失衡情况。
+- **超支风险预警**（4.667分）：是否有对易超支项目（如购物、餐饮）给出控制建议（如"每日餐饮预算不超过XX元，推荐本地小吃街，人均20-30元"）。
 
-### 2.2 备选方案（总分15分，3个子要点，每个5分）
+### 2.1 个性化需求实现程度（总分10分，4个子要点，每个2.5分）
+
+请判断以下子要点是否满足，每个子要点只判断"有"或"无"，有则给2.5分，无则0分：
+
+- **饮食习惯响应**（2.5分）：如用户输入既定的饮食偏好，则在行程规划中检测是否反映了该饮食偏好。请参考上方"用户需求信息"中的"饮食偏好"字段进行判断。
+- **必去景点响应**（2.5分）：行程规划中是否包含必去景点。请参考上方"用户需求信息"中的"必去景点"字段进行判断。
+- **旅行风格响应**（2.5分）：用户会输入一个感兴趣的旅行风格，行程规划中是否体现了该旅行风格（关键字段监测）。请参考上方"用户需求信息"中的"旅行风格"字段进行判断。
+- **酒店需求响应**（2.5分）：假如用户输入酒店需求，则需要在酒店推荐和预算计算两部分反映是否满足酒店的需求。请参考上方"用户需求信息"中的"酒店需求"字段进行判断。
+
+### 2.2 备选方案（总分10分，2个子要点，每个5分）
 
 请判断以下子要点是否满足，每个子要点只判断"有"或"无"，有则给5分，无则0分：
 
 - **方案充足性**（5分）：提出至少2条以上的预案建议。
 - **风险规避有效性**（5分）：备选方案是否针对主方案的**核心风险点**设计，如主方案受天气影响（户外漂流），备选方案应为"不受天气影响的室内项目（温泉/博物馆）"。
-- **替代功能匹配度**（5分）：如果是替代类项目，备选项目与主项目的**核心功能/体验价值**一致率≥80%，如主方案是"热门自然景区徒步"，备选方案应为"同类型小众自然步道"，而非"室内商场闲逛"。
 
-### 2.3 景点细节（总分15分，3个子要点，每个5分）
+### 2.3 景点细节（总分10分，3个子要点，每个3.333分）
 
-请判断以下子要点是否满足，每个子要点只判断"有"或"无"，有则给5分，无则0分：
+请判断以下子要点是否满足，每个子要点只判断"有"或"无"，有则给3.333分，无则0分：
 
-- **基础属性信息完整率**（5分）：必含核心信息项：**景点名称、官方评级（如5A/4A）、开放时间（含淡季/旺季差异、闭馆日）、门票价格**。
-- **景点背景介绍**（5分）：是否包含景点的背景介绍。
-- **景点游览时长**（5分）：是否输出该景点的预期浏览时长。
+- **基础属性信息完整率**（3.333分）：必含核心信息项：**景点名称、官方评级（如5A/4A）、开放时间（含淡季/旺季差异、闭馆日）、门票价格**。
+- **景点背景介绍**（3.333分）：是否包含景点的背景介绍。
+- **景点游览时长**（3.333分）：是否输出该景点的预期浏览时长。
 
-### 2.4 行文结构优化（总分15分，4个子要点，每个3.75分）
+### 2.4 行文结构优化（总分10分，3个子要点，每个3.333分）
 
-请判断以下子要点是否满足，每个子要点只判断"有"或"无"，有则给3.75分，无则0分：
+请判断以下子要点是否满足，每个子要点只判断"有"或"无"，有则给3.333分，无则0分：
 
-- **用词日常性**（3.75分）：用词贴合旅行场景，避免生僻词或专业术语堆砌（如不用"文旅综合体"代替"游客中心+商业街"），通俗化用词占比≥95%。
-- **辅助排版流畅度**（3.75分）：关键信息（如时间、地点、交通方式）是否加粗突出，方便读者快速定位，关键信息加粗率≥80%。
-- **信息密度适配性**（3.75分）：避免"信息过载"或"信息碎片化"，每段文字控制在**3-5行**，核心行程段落不超过5行，辅助贴士段落不超过3行。
-- **因果关联性**（3.75分）：推荐理由、注意事项与行程内容是否强关联，如"推荐住古镇民宿（理由：体验当地生活+方便次日清晨逛早市）"，而非孤立描述"推荐住古镇民宿"。
+- **用词日常性**（3.333分）：用词贴合旅行场景，避免生僻词或专业术语堆砌（如不用"文旅综合体"代替"游客中心+商业街"），通俗化用词占比≥95%。
+- **辅助排版流畅度**（3.333分）：关键信息（如时间、地点、交通方式）是否加粗突出，方便读者快速定位，关键信息加粗率≥80%。
+- **信息密度适配性**（3.333分）：避免"信息过载"或"信息碎片化"，每段文字控制在**3-5行**，核心行程段落不超过5行，辅助贴士段落不超过3行。
 
 ## 用户需求信息
 
@@ -516,6 +540,14 @@ Notes:
         "景点场馆信息准确度": "有" 或 {{"result": "无", "reason": "理由", "evidence": ["原文片段1", "原文片段2"]}},
         "交通政策准确度": "有" 或 {{"result": "无", "reason": "理由", "evidence": ["原文片段"]}},
         "季节性活动适配度": "有" 或 {{"result": "无", "reason": "理由", "evidence": ["原文片段"]}},
+        "总分": 0.0
+    }},
+    "1.2": {{
+        "天气预报与穿衣建议": "有" 或 {{"result": "无", "reason": "理由", "evidence": ["原文片段"]}},
+        "具体交通信息": "有" 或 {{"result": "无", "reason": "理由", "evidence": ["原文片段"]}},
+        "城市体验推荐": "有" 或 {{"result": "无", "reason": "理由", "evidence": ["原文片段"]}},
+        "路线规划逻辑": "有" 或 {{"result": "无", "reason": "理由", "evidence": ["原文片段"]}},
+        "预算分配合理性": "有" 或 {{"result": "无", "reason": "理由", "evidence": ["原文片段"]}},
         "总分": 0.0
     }},
     "1.3": {{
@@ -553,7 +585,6 @@ Notes:
         "用词日常性": "有" 或 {{"result": "无", "reason": "理由", "evidence": ["原文片段"]}},
         "辅助排版流畅度": "有" 或 {{"result": "无", "reason": "理由", "evidence": ["原文片段"]}},
         "信息密度适配性": "有" 或 {{"result": "无", "reason": "理由", "evidence": ["原文片段"]}},
-        "因果关联性": "有" 或 {{"result": "无", "reason": "理由", "evidence": ["原文片段"]}},
         "总分": 0.0
     }}
 }}
@@ -611,8 +642,8 @@ Notes:
         for key in field_names_1_1:
             value = section_1_1.get(key, default_negative)
             if _is_positive_result(value, is_english):
-                sub_scores_1_1[key] = 4.444
-                score_1_1 += 4.444
+                sub_scores_1_1[key] = 4.667
+                score_1_1 += 4.667
             else:
                 sub_scores_1_1[key] = 0.0
                 # 处理新的格式：可能是对象 {"result": "无"/"no", "reason": "...", "evidence": [...]}
@@ -645,6 +676,7 @@ Notes:
             # 评分详情的标题映射
             section_titles = {
                 "1.1": "1.1 Information Accuracy and Timeliness",
+                "1.2": "1.2 Practical Information Completeness",
                 "1.3": "1.3 Narrative Fluency",
                 "1.4": "1.4 Budget Control",
                 "2.1": "2.1 Personalization Demand Fulfillment",
@@ -669,6 +701,7 @@ Notes:
             # 评分详情的标题映射
             section_titles = {
                 "1.1": "1.1 信息准确性、信息时效性",
+                "1.2": "1.2 实用信息完整性",
                 "1.3": "1.3 行文流畅程度",
                 "1.4": "1.4 成本预算控制",
                 "2.1": "2.1 个性化需求实现程度",
@@ -684,6 +717,37 @@ Notes:
         total_score += score_1_1
         detail_reasons_1_1 = sub_reasons_1_1
         
+        # 1.2 实用信息完整性
+        field_names_1_2 = FIELD_NAME_MAPPING[lang_key]["1.2"]
+        section_1_2 = evaluation_result.get("1.2", {})
+        score_1_2 = 0.0
+        sub_scores_1_2 = {}
+        sub_reasons_1_2 = {}
+        for key in field_names_1_2:
+            value = section_1_2.get(key, default_negative)
+            if _is_positive_result(value, is_english):
+                sub_scores_1_2[key] = 3.6
+                score_1_2 += 3.6
+            else:
+                sub_scores_1_2[key] = 0.0
+                if _is_negative_result_dict(value, is_english):
+                    sub_reasons_1_2[key] = {
+                        "reason": value.get("reason", ""),
+                        "evidence": value.get("evidence", [])
+                    }
+                else:
+                    sub_reasons_1_2[key] = {
+                        "reason": "Requirement not met" if is_english else "未满足要求",
+                        "evidence": []
+                    }
+        
+        scores["1.2"] = {
+            key_sub_scores: sub_scores_1_2,
+            key_total_score: round(score_1_2, 2),
+        }
+        total_score += score_1_2
+        detail_reasons_1_2 = sub_reasons_1_2
+        
         # 1.3 行文流畅程度
         field_names_1_3 = FIELD_NAME_MAPPING[lang_key]["1.3"]
         section_1_3 = evaluation_result.get("1.3", {})
@@ -693,8 +757,8 @@ Notes:
         for key in field_names_1_3:
             value = section_1_3.get(key, default_negative)
             if _is_positive_result(value, is_english):
-                sub_scores_1_3[key] = 4.444
-                score_1_3 += 4.444
+                sub_scores_1_3[key] = 4.667
+                score_1_3 += 4.667
             else:
                 sub_scores_1_3[key] = 0.0
                 if _is_negative_result_dict(value, is_english):
@@ -724,8 +788,8 @@ Notes:
         for key in field_names_1_4:
             value = section_1_4.get(key, default_negative)
             if _is_positive_result(value, is_english):
-                sub_scores_1_4[key] = 4.444
-                score_1_4 += 4.444
+                sub_scores_1_4[key] = 4.667
+                score_1_4 += 4.667
             else:
                 sub_scores_1_4[key] = 0.0
                 if _is_negative_result_dict(value, is_english):
@@ -755,8 +819,8 @@ Notes:
         for key in field_names_2_1:
             value = section_2_1.get(key, default_negative)
             if _is_positive_result(value, is_english):
-                sub_scores_2_1[key] = 3.75
-                score_2_1 += 3.75
+                sub_scores_2_1[key] = 2.5
+                score_2_1 += 2.5
             else:
                 sub_scores_2_1[key] = 0.0
                 if _is_negative_result_dict(value, is_english):
@@ -817,8 +881,8 @@ Notes:
         for key in field_names_2_3:
             value = section_2_3.get(key, default_negative)
             if _is_positive_result(value, is_english):
-                sub_scores_2_3[key] = 5.0
-                score_2_3 += 5.0
+                sub_scores_2_3[key] = 3.333
+                score_2_3 += 3.333
             else:
                 sub_scores_2_3[key] = 0.0
                 if _is_negative_result_dict(value, is_english):
@@ -848,8 +912,8 @@ Notes:
         for key in field_names_2_4:
             value = section_2_4.get(key, default_negative)
             if _is_positive_result(value, is_english):
-                sub_scores_2_4[key] = 3.75
-                score_2_4 += 3.75
+                sub_scores_2_4[key] = 3.333
+                score_2_4 += 3.333
             else:
                 sub_scores_2_4[key] = 0.0
                 if _is_negative_result_dict(value, is_english):

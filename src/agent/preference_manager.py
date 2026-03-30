@@ -40,7 +40,11 @@ class PreferenceManager:
 
         try:
             if self._conn is None or self._conn.closed:
-                self._conn = psycopg2.connect(self.database_url)
+                # Supabase 兼容：添加 SSL 支持
+                self._conn = psycopg2.connect(
+                    self.database_url,
+                    sslmode='require'
+                )
             return self._conn
         except Exception as e:
             logger.error(f"Database connection failed: {e}")
@@ -54,19 +58,25 @@ class PreferenceManager:
 
         try:
             with conn.cursor() as cur:
+                # 检查表是否存在，如果不存在则创建
                 cur.execute("""
                     CREATE TABLE IF NOT EXISTS user_preferences (
                         id SERIAL PRIMARY KEY,
-                        session_id VARCHAR(255) UNIQUE NOT NULL,
+                        user_id VARCHAR(255) UNIQUE NOT NULL,
                         attractions_preferences JSONB DEFAULT '{}',
                         accommodation_preferences JSONB DEFAULT '{}',
                         transportation_preferences JSONB DEFAULT '{}',
                         dining_preferences JSONB DEFAULT '{}',
                         budget_preferences JSONB DEFAULT '{}',
-                        travel_style JSONB DEFAULT '{}',
+                        travel_style VARCHAR(255) DEFAULT '',
                         created_at TIMESTAMP DEFAULT NOW(),
                         updated_at TIMESTAMP DEFAULT NOW()
                     );
+                """)
+                # 创建索引
+                cur.execute("""
+                    CREATE INDEX IF NOT EXISTS idx_user_preferences_user_id
+                    ON user_preferences(user_id);
                 """)
                 conn.commit()
                 return True
@@ -74,17 +84,28 @@ class PreferenceManager:
             logger.error(f"Failed to create table: {e}")
             return False
 
-    def save_preferences(self, session_id: str, preferences: Dict[str, Any]) -> bool:
+    def save_preferences(
+        self,
+        user_id: str,
+        preferences: Optional[Dict[str, Any]] = None
+    ) -> bool:
         """
         保存用户偏好到数据库
 
         Args:
-            session_id: 用户会话ID
+            user_id: 用户ID（必须提供）
             preferences: 偏好字典
 
         Returns:
             是否保存成功
         """
+        if not user_id:
+            logger.warning("No user_id provided, skipping preference save")
+            return False
+
+        if not preferences:
+            return False
+
         conn = self._get_connection()
         if not conn:
             logger.warning("Database not available, skipping preference save")
@@ -94,9 +115,16 @@ class PreferenceManager:
             self._ensure_table_exists()
 
             with conn.cursor() as cur:
-                # 检查是否已存在
-                cur.execute("SELECT id FROM user_preferences WHERE session_id = %s", (session_id,))
+                # 检查该 user_id 是否已存在
+                cur.execute("SELECT id FROM user_preferences WHERE user_id = %s", (user_id,))
                 exists = cur.fetchone()
+
+                # travel_style 是字符串，需要单独处理
+                travel_style = preferences.get("travel_style", "")
+                if isinstance(travel_style, dict):
+                    travel_style = travel_style.get("style", "") if travel_style else ""
+                if not isinstance(travel_style, str):
+                    travel_style = str(travel_style) if travel_style else ""
 
                 if exists:
                     # 更新现有记录
@@ -109,21 +137,21 @@ class PreferenceManager:
                             budget_preferences = %s,
                             travel_style = %s,
                             updated_at = NOW()
-                        WHERE session_id = %s
+                        WHERE user_id = %s
                     """, (
                         Json(preferences.get("attractions_preferences", {})),
                         Json(preferences.get("accommodation_preferences", {})),
                         Json(preferences.get("transportation_preferences", {})),
                         Json(preferences.get("dining_preferences", {})),
                         Json(preferences.get("budget_preferences", {})),
-                        Json(preferences.get("travel_style", {})),
-                        session_id
+                        travel_style,
+                        user_id
                     ))
                 else:
                     # 插入新记录
                     cur.execute("""
                         INSERT INTO user_preferences (
-                            session_id,
+                            user_id,
                             attractions_preferences,
                             accommodation_preferences,
                             transportation_preferences,
@@ -132,34 +160,43 @@ class PreferenceManager:
                             travel_style
                         ) VALUES (%s, %s, %s, %s, %s, %s, %s)
                     """, (
-                        session_id,
+                        user_id,
                         Json(preferences.get("attractions_preferences", {})),
                         Json(preferences.get("accommodation_preferences", {})),
                         Json(preferences.get("transportation_preferences", {})),
                         Json(preferences.get("dining_preferences", {})),
                         Json(preferences.get("budget_preferences", {})),
-                        Json(preferences.get("travel_style", {}))
+                        travel_style
                     ))
 
                 conn.commit()
-                logger.info(f"Preferences saved for session: {session_id}")
+                logger.info(f"Preferences saved for user_id: {user_id}")
                 return True
 
         except Exception as e:
             logger.error(f"Failed to save preferences: {e}")
-            conn.rollback()
+            try:
+                conn.rollback()
+            except:
+                pass
             return False
 
-    def get_preferences(self, session_id: str) -> Optional[Dict[str, Any]]:
+    def get_preferences(
+        self,
+        user_id: str
+    ) -> Optional[Dict[str, Any]]:
         """
         从数据库获取用户偏好
 
         Args:
-            session_id: 用户会话ID
+            user_id: 用户ID（必须提供）
 
         Returns:
             偏好字典，如果不存在则返回 None
         """
+        if not user_id:
+            return None
+
         conn = self._get_connection()
         if not conn:
             return None
@@ -177,8 +214,8 @@ class PreferenceManager:
                         budget_preferences,
                         travel_style
                     FROM user_preferences
-                    WHERE session_id = %s
-                """, (session_id,))
+                    WHERE user_id = %s
+                """, (user_id,))
 
                 row = cur.fetchone()
                 if row:
@@ -188,7 +225,7 @@ class PreferenceManager:
                         "transportation_preferences": row[2] or {},
                         "dining_preferences": row[3] or {},
                         "budget_preferences": row[4] or {},
-                        "travel_style": row[5] or {}
+                        "travel_style": row[5] or ""
                     }
                 return None
 
@@ -196,25 +233,37 @@ class PreferenceManager:
             logger.error(f"Failed to get preferences: {e}")
             return None
 
-    def has_preferences(self, session_id: str) -> bool:
+    def has_preferences(
+        self,
+        user_id: str
+    ) -> bool:
         """检查用户是否有保存的偏好"""
-        prefs = self.get_preferences(session_id)
+        if not user_id:
+            return False
+        prefs = self.get_preferences(user_id=user_id)
         return prefs is not None
 
-    def delete_preferences(self, session_id: str) -> bool:
+    def delete_preferences(self, user_id: str) -> bool:
         """删除用户偏好"""
+        if not user_id:
+            return False
+
         conn = self._get_connection()
         if not conn:
             return False
 
         try:
             with conn.cursor() as cur:
-                cur.execute("DELETE FROM user_preferences WHERE session_id = %s", (session_id,))
+                cur.execute("DELETE FROM user_preferences WHERE user_id = %s", (user_id,))
                 conn.commit()
+                logger.info(f"Preferences deleted for user_id: {user_id}")
                 return True
         except Exception as e:
             logger.error(f"Failed to delete preferences: {e}")
-            conn.rollback()
+            try:
+                conn.rollback()
+            except:
+                pass
             return False
 
 

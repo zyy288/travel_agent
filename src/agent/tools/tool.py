@@ -60,15 +60,15 @@ class MCPToolError(RuntimeError):
 MCP_SERVERS: dict[str, MCPServerConfig] = {
     "gaode": MCPServerConfig(
         name="gaode",
-        url="https://mcp.amap.com/sse?key=0f063faeab51c6f5ca4d24cf0a43f837",
+        url=f"https://mcp.amap.com/sse?key={os.getenv('MCP_GAODE_KEY', '')}",
     ),
     "rail": MCPServerConfig(
         name="12306-mcp",
-        url="https://mcp.api-inference.modelscope.net/4d3d5409654041/sse",
+        url=os.getenv("MCP_RAIL_URL", ""),
     ),
     "zhipu": MCPServerConfig(
         name="zhipu-web-search-sse",
-        url="https://open.bigmodel.cn/api/mcp/web_search/sse?Authorization=593eba5eb0d543caa91d367e63000240.c0K0oITbivtvmcSV",
+        url=f"https://open.bigmodel.cn/api/mcp/web_search/sse?Authorization={os.getenv('MCP_ZHIPU_AUTH', '')}",
     ),
 }
 
@@ -221,7 +221,7 @@ def _render_content(content: list[ContentBlock]) -> str | None:
 
 
 # Serper API 配置
-SERPER_API_KEY = os.getenv("SERPER_API_KEY", "4d95a69ab85b8634fface7a162c2409ee6a336e0")
+SERPER_API_KEY = os.getenv("SERPER_API_KEY", "")
 SERPER_API_URL = "https://google.serper.dev/images"
 
 

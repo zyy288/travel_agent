@@ -102,7 +102,11 @@ class PostgreSQLSessionStorage(SessionStorage):
         try:
             if self._conn is None or self._conn.closed:
                 import psycopg2
-                self._conn = psycopg2.connect(self.database_url)
+                # Supabase 兼容：添加 SSL 支持
+                self._conn = psycopg2.connect(
+                    self.database_url,
+                    sslmode='require'
+                )
             return self._conn
         except Exception as e:
             logger.error(f"Database connection failed: {e}")

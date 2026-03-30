@@ -30,13 +30,15 @@ from agent.llm_client import DeepseekChatClient
 from agent.session_manager import get_session_manager
 from agent.preference_manager import get_preference_manager
 from agent.preference_extractor import extract_preferences, format_preferences_for_prompt
+from agent.auth_manager import get_auth_manager
 
 app = FastAPI(title="Travel Agent API", version="1.0.0")
 
-# 配置 CORS，允许前端访问
+# 配置 CORS，从环境变量读取允许的域名
+cors_origins = os.getenv("CORS_ORIGINS", "http://localhost:3000")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # 生产环境应该限制具体域名
+    allow_origins=cors_origins.split(","),  # 支持多个域名，用逗号分隔
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -58,6 +60,7 @@ llm_client = DeepseekChatClient(timeout=120.0)
 class TravelRequest(BaseModel):
     """旅行请求模型"""
     session_id: Optional[str] = None  # 会话ID
+    user_id: Optional[str] = None  # 用户ID（登录用户）
     origin_city: str
     destination_city: str
     start_date: str
@@ -76,6 +79,7 @@ class TravelRequest(BaseModel):
 class FollowupRequest(BaseModel):
     """后续对话请求模型"""
     session_id: Optional[str] = None  # 会话ID
+    user_id: Optional[str] = None  # 用户ID（登录用户）
     user_request: str
     deep_thinking: bool = False
     preferred_language: Optional[str] = "zh"  # 语言偏好
@@ -166,7 +170,7 @@ def format_user_request(form_data: Dict[str, Any], preferred_language: str = "zh
     return separator.join(parts)
 
 
-async def run_agent_streaming(user_request: str, deep_thinking: bool = False, previous_state: Optional[Dict[str, Any]] = None, context: Optional[Context] = None, session_id: Optional[str] = None):
+async def run_agent_streaming(user_request: str, deep_thinking: bool = False, previous_state: Optional[Dict[str, Any]] = None, context: Optional[Context] = None, session_id: Optional[str] = None, user_id: Optional[str] = None):
     """运行 agent 并流式返回结果
 
     Args:
@@ -175,6 +179,7 @@ async def run_agent_streaming(user_request: str, deep_thinking: bool = False, pr
         previous_state: 之前的状态（用于多轮对话）
         context: Context对象（包含语言偏好等配置）
         session_id: 会话ID，用于保存状态到会话管理器
+        user_id: 用户ID（登录用户），用于保存偏好
     """
     try:
         # 如果是多轮对话，从之前的状态恢复
@@ -252,15 +257,20 @@ async def run_agent_streaming(user_request: str, deep_thinking: bool = False, pr
             # 追加用户消息到对话历史
             session_manager.append_conversation(session_id, "user", user_request)
 
-            # 提取并保存用户偏好（仅在第一次生成完整行程后执行）
-            # 检查是否需要提取偏好：需要有行程内容且是第一轮或第二轮对话
-            if final_result.get("itinerary") and final_result.get("conversation_round", 0) <= 2:
+            # 调试日志：显示提取偏好的条件检查
+            has_itinerary = final_result.get("itinerary")
+            conversation_round = final_result.get("conversation_round", 0)
+            print(f"[DEBUG] 偏好提取检查: has_itinerary={bool(has_itinerary)}, conversation_round={conversation_round}, user_id={user_id}")
+
+            # 提取并保存用户偏好（仅在登录用户且第一次生成完整行程后执行）
+            # 检查：需要有行程内容、是第一轮或第二轮对话、且必须提供 user_id
+            if user_id and has_itinerary and conversation_round <= 2:
                 try:
                     # 获取偏好管理器
                     pref_manager = get_preference_manager()
 
-                    # 检查是否已有偏好（已有则跳过，避免重复提取）
-                    existing_prefs = pref_manager.get_preferences(session_id)
+                    # 检查是否已有偏好
+                    existing_prefs = pref_manager.get_preferences(user_id=user_id)
                     if not existing_prefs:
                         # 调用 LLM 提取偏好
                         preferences = await extract_preferences(
@@ -268,13 +278,15 @@ async def run_agent_streaming(user_request: str, deep_thinking: bool = False, pr
                             itinerary=final_result.get("itinerary")
                         )
                         if preferences:
-                            # 保存到数据库
-                            pref_manager.save_preferences(session_id, preferences)
-                            print(f"用户偏好已保存: session_id={session_id}")
+                            # 保存到数据库（只使用 user_id）
+                            pref_manager.save_preferences(user_id=user_id, preferences=preferences)
+                            print(f"用户偏好已保存: user_id={user_id}")
+                            print(f"提取的偏好内容: {json.dumps(preferences, ensure_ascii=False, indent=2)}")
                             # 在结果中标记有偏好
                             final_result["has_preferences"] = True
+                            final_result["extracted_preferences"] = preferences
                     else:
-                        print(f"用户已有偏好记录，跳过提取: session_id={session_id}")
+                        print(f"用户已有偏好记录，跳过提取: user_id={user_id}")
                         final_result["has_preferences"] = True
                 except Exception as e:
                     print(f"偏好提取/保存失败: {e}")
@@ -485,6 +497,77 @@ async def root():
     }
 
 
+# ==================== 认证接口 ====================
+
+class AuthRequest(BaseModel):
+    """认证请求模型"""
+    username: str
+    password: str
+
+
+class AuthResponse(BaseModel):
+    """认证响应模型"""
+    success: bool
+    message: str
+    user_id: Optional[str] = None
+    username: Optional[str] = None
+    token: Optional[str] = None
+
+
+@app.post("/api/auth/register", response_model=AuthResponse)
+async def register(request: AuthRequest):
+    """用户注册"""
+    auth_manager = get_auth_manager()
+    result = auth_manager.register(request.username, request.password)
+    return AuthResponse(**result)
+
+
+@app.post("/api/auth/login", response_model=AuthResponse)
+async def login(request: AuthRequest):
+    """用户登录"""
+    auth_manager = get_auth_manager()
+    result = auth_manager.login(request.username, request.password)
+    return AuthResponse(**result)
+
+
+@app.post("/api/auth/logout")
+async def logout():
+    """用户退出登录"""
+    return {"success": True, "message": "已退出登录"}
+
+
+@app.get("/api/auth/check")
+async def check_auth(token: Optional[str] = None):
+    """检查登录状态"""
+    if not token:
+        return {"authenticated": False}
+
+    auth_manager = get_auth_manager()
+    user_info = auth_manager.verify_token(token)
+
+    if user_info:
+        return {
+            "authenticated": True,
+            "user_id": user_info["user_id"],
+            "username": user_info["username"]
+        }
+    return {"authenticated": False}
+
+
+@app.get("/api/auth/preferences")
+async def get_user_preferences(user_id: Optional[str] = None):
+    """获取用户偏好（用于登录后加载表单）"""
+    if not user_id:
+        return {"success": False, "message": "未提供 user_id"}
+
+    pref_manager = get_preference_manager()
+    prefs = pref_manager.get_preferences(user_id=user_id)
+
+    if prefs:
+        return {"success": True, "preferences": prefs}
+    return {"success": False, "message": "暂无偏好记录"}
+
+
 @app.post("/api/travel")
 async def create_travel_plan(request: TravelRequest):
     """创建旅行计划（流式响应）"""
@@ -497,25 +580,34 @@ async def create_travel_plan(request: TravelRequest):
         if not session_id:
             # 创建新会话
             session_id = session_manager.create_session()
+            print(f"[DEBUG] 创建新会话: {session_id}")
+        else:
+            print(f"[DEBUG] 使用现有会话: {session_id}")
+
+        print(f"[DEBUG] 请求数据: hotel_preferences={request.hotel_preferences}, food_preferences={request.food_preferences}")
 
         form_data = request.model_dump(exclude={"session_id"})
         preferred_language = request.preferred_language or "zh"
         user_request = format_user_request(form_data, preferred_language)
         deep_thinking = request.deep_thinking
 
-        # 检查是否有历史偏好，并在 user_request 中融入偏好信息
+        # 检查是否有历史偏好（只对登录用户），并在 user_request 中融入偏好信息
         user_preferences = None
-        try:
-            pref_manager = get_preference_manager()
-            user_preferences = pref_manager.get_preferences(session_id)
-            if user_preferences:
-                # 将偏好信息融入 user_request
-                prefs_text = format_preferences_for_prompt(user_preferences)
-                user_request = f"{user_request}\n\n{prefs_text}"
-                print(f"已加载用户偏好: session_id={session_id}")
-        except Exception as e:
-            print(f"读取用户偏好失败: {e}")
-            # 继续执行，不阻塞主流程
+        user_id = request.user_id
+        if user_id:
+            try:
+                pref_manager = get_preference_manager()
+                user_preferences = pref_manager.get_preferences(user_id=user_id)
+                if user_preferences:
+                    # 将偏好信息融入 user_request
+                    prefs_text = format_preferences_for_prompt(user_preferences)
+                    user_request = f"{user_request}\n\n{prefs_text}"
+                    print(f"已加载用户偏好: user_id={user_id}")
+                    print(f"偏好内容: {json.dumps(user_preferences, ensure_ascii=False, indent=2)}")
+                    print(f"格式化后的偏好文本:\n{prefs_text}")
+            except Exception as e:
+                print(f"读取用户偏好失败: {e}")
+                # 继续执行，不阻塞主流程
 
         # 创建包含语言偏好的Context
         context = Context(
@@ -533,7 +625,7 @@ async def create_travel_plan(request: TravelRequest):
         }
 
         return StreamingResponse(
-            run_agent_streaming(user_request, deep_thinking, None, context, session_id),
+            run_agent_streaming(user_request, deep_thinking, None, context, session_id, request.user_id),
             media_type="text/event-stream",
             headers=headers,
         )
@@ -582,7 +674,8 @@ async def handle_followup(request: FollowupRequest):
                 request.deep_thinking,
                 previous_state,
                 context,
-                session_id
+                session_id,
+                request.user_id
             ),
             media_type="text/event-stream",
             headers=headers,
@@ -975,4 +1068,5 @@ async def proxy_image(url: str):
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    port = int(os.getenv("API_PORT", "8888"))
+    uvicorn.run(app, host="0.0.0.0", port=port)

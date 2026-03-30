@@ -14,7 +14,7 @@ PREFERENCE_EXTRACTION_PROMPT = """你是一个旅行偏好分析专家。请根�
 
 ## 输入信息
 
-### 用户原始需求：
+### 用户原始需求（重点关注）：
 {user_requirements}
 
 ### 生成的行程：
@@ -22,7 +22,7 @@ PREFERENCE_EXTRACTION_PROMPT = """你是一个旅行偏好分析专家。请根�
 
 ## 任务
 
-请从以上信息中提取结构化的用户偏好，返回JSON格式（不要包含其他内容，只返回JSON）：
+请从以上信息中提取结构化的用户偏好，重点关注用户明确提到的偏好。返回JSON格式（不要包含其他内容，只返回JSON）：
 
 ```json
 {{
@@ -34,7 +34,9 @@ PREFERENCE_EXTRACTION_PROMPT = """你是一个旅行偏好分析专家。请根�
     "accommodation_preferences": {{
         "stars": "酒店星级偏好",
         "location": "位置偏好，如市中心、景区周边、交通便利",
-        "price_range": "价格区间，如500-1000元/晚"
+        "price_range": "价格区间，如500-1000元/晚",
+        "brand": "酒店品牌偏好，如全季、如家、希尔顿等（如果用户明确提到）",
+        "requirements": "其他住宿要求，如含早餐、有停车场等"
     }},
     "transportation_preferences": {{
         "preferred_mode": "交通方式偏好，如高铁、飞机、自驾",
@@ -42,6 +44,7 @@ PREFERENCE_EXTRACTION_PROMPT = """你是一个旅行偏好分析专家。请根�
     }},
     "dining_preferences": {{
         "cuisines": ["菜系偏好，如本帮菜、川菜、粤菜"],
+        "food_types": ["食材或菜品偏好，如海鲜、火锅、烧烤、素食等"],
         "price_range": "人均价格，如50-100元、100-200元",
         "style": "用餐风格，如特色小吃、正餐、路边摊"
     }},
@@ -55,29 +58,42 @@ PREFERENCE_EXTRACTION_PROMPT = """你是一个旅行偏好分析专家。请根�
 
 请确保：
 1. 只返回JSON，不要有其他文字说明
-2. 如果某些信息无法从输入中推断，请使用空数组或空字符串
-3. 请基于行程中实际选择的景点、酒店、餐厅来推断偏好"""
+2. 优先从"用户原始需求"中提取明确提到的偏好（如全季酒店、海鲜等）
+3. 如果用户明确提到了具体的酒店品牌、菜系、食材等，请务必提取并保存
+4. 如果某些信息无法从输入中推断，请使用空数组或空字符串""
+5. 对于用户明确提到的偏好（如"我要住全季酒店"、"我喜欢吃海鲜"），即使行程中没有体现，也要提取出来"""
 
 # 格式化偏好为 prompt 的函数
-def _format_preferences_for_prompt(preferences: Dict[str, Any]) -> str:
-    """将偏好字典格式化为可读文本"""
+def _format_preferences_for_prompt(trip_preferences: Dict[str, Any]) -> str:
+    """将用户原始需求格式化为可读文本"""
     lines = []
-    if preferences.get("destination_city"):
-        lines.append(f"目的地: {preferences['destination_city']}")
-    if preferences.get("origin_city"):
-        lines.append(f"出发地: {preferences['origin_city']}")
-    if preferences.get("days"):
-        lines.append(f"天数: {preferences['days']}")
-    if preferences.get("interests"):
-        lines.append(f"兴趣: {', '.join(preferences['interests'])}")
-    if preferences.get("hotel_preferences"):
-        lines.append(f"住宿偏好: {preferences['hotel_preferences']}")
-    if preferences.get("food_preferences"):
-        lines.append(f"餐饮偏好: {preferences['food_preferences']}")
-    if preferences.get("budget_notes"):
-        lines.append(f"预算: {preferences['budget_notes']}")
-    if preferences.get("travel_companions"):
-        lines.append(f"出行人员: {preferences['travel_companions']}")
+    if not trip_preferences:
+        return "未提供具体需求"
+
+    if trip_preferences.get("destination_city"):
+        lines.append(f"目的地: {trip_preferences['destination_city']}")
+    if trip_preferences.get("origin_city"):
+        lines.append(f"出发地: {trip_preferences['origin_city']}")
+    if trip_preferences.get("days"):
+        lines.append(f"天数: {trip_preferences['days']}")
+    if trip_preferences.get("people"):
+        lines.append(f"人数: {trip_preferences['people']}")
+    if trip_preferences.get("budget"):
+        lines.append(f"预算: {trip_preferences['budget']}")
+    if trip_preferences.get("interests"):
+        interests = trip_preferences['interests']
+        if isinstance(interests, list):
+            lines.append(f"兴趣: {', '.join(interests)}")
+        else:
+            lines.append(f"兴趣: {interests}")
+    # 关键：确保酒店和餐饮偏好被正确提取
+    if trip_preferences.get("hotel_preferences"):
+        lines.append(f"酒店偏好: {trip_preferences['hotel_preferences']}")
+    if trip_preferences.get("food_preferences"):
+        lines.append(f"餐饮偏好: {trip_preferences['food_preferences']}")
+    if trip_preferences.get("must_visit"):
+        lines.append(f"必去景点: {trip_preferences['must_visit']}")
+
     return "\n".join(lines) if lines else "未提供具体需求"
 
 
@@ -222,10 +238,14 @@ def format_preferences_for_prompt(preferences: Optional[Dict[str, Any]]) -> str:
     accommodation = preferences.get("accommodation_preferences", {})
     if accommodation.get("stars"):
         lines.append(f"- 住宿星级: {accommodation['stars']}")
+    if accommodation.get("brand"):
+        lines.append(f"- 酒店品牌: {accommodation['brand']}")
     if accommodation.get("location"):
         lines.append(f"- 住宿位置: {accommodation['location']}")
     if accommodation.get("price_range"):
         lines.append(f"- 住宿价格: {accommodation['price_range']}/晚")
+    if accommodation.get("requirements"):
+        lines.append(f"- 住宿要求: {accommodation['requirements']}")
 
     # 交通偏好
     transport = preferences.get("transportation_preferences", {})
@@ -236,6 +256,10 @@ def format_preferences_for_prompt(preferences: Optional[Dict[str, Any]]) -> str:
     dining = preferences.get("dining_preferences", {})
     if dining.get("cuisines"):
         lines.append(f"- 菜系偏好: {', '.join(dining['cuisines'])}")
+    if dining.get("food_types"):
+        lines.append(f"- 饮食偏好: {', '.join(dining['food_types'])}")
+    if dining.get("style"):
+        lines.append(f"- 用餐风格: {dining['style']}")
     if dining.get("price_range"):
         lines.append(f"- 人均消费: {dining['price_range']}")
 

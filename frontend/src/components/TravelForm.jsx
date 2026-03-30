@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import './TravelForm.css'
 
 // 翻译文本
@@ -63,7 +63,7 @@ const translations = {
   },
 }
 
-function TravelForm({ onSubmit }) {
+function TravelForm({ onSubmit, userPreferences, user, onLogout }) {
   const [formData, setFormData] = useState({
     origin_city: '',
     destination_city: '',
@@ -78,6 +78,22 @@ function TravelForm({ onSubmit }) {
     deep_thinking: false,
     preferred_language: 'zh', // 默认中文
   })
+
+  // 当用户偏好加载后，自动填充表单
+  useEffect(() => {
+    if (userPreferences) {
+      const prefs = userPreferences
+
+      setFormData(prev => ({
+        ...prev,
+        // 从偏好中提取填充
+        food_preferences: prefs.dining_preferences?.preferred_types?.join('、') || prev.food_preferences,
+        hotel_preferences: prefs.accommodation_preferences?.preferred_types?.join('、') || prev.hotel_preferences,
+        interests: prefs.travel_style?.preferred_activities?.join('、') || prev.interests,
+        budget: prefs.budget_preferences?.average_budget || prev.budget,
+      }))
+    }
+  }, [userPreferences])
 
   // 获取当前语言的翻译文本
   const t = translations[formData.preferred_language] || translations.zh
@@ -171,9 +187,32 @@ function TravelForm({ onSubmit }) {
             <h1 className="main-title">✈️ Travel Agent</h1>
             <p className="subtitle">{t.subtitle}</p>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <label style={{ fontSize: '0.9rem', color: '#666' }}>{t.languageLabel}</label>
-            <select
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+            {/* 用户信息显示 */}
+            {user && (
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.9rem' }}>
+                <span style={{ color: '#666' }}>👤 {user.username}</span>
+                {onLogout && (
+                  <button
+                    onClick={onLogout}
+                    style={{
+                      padding: '4px 12px',
+                      fontSize: '0.8rem',
+                      background: '#f0f0f0',
+                      border: 'none',
+                      borderRadius: '4px',
+                      cursor: 'pointer',
+                      color: '#666'
+                    }}
+                  >
+                    {formData.preferred_language === 'zh' ? '退出' : 'Logout'}
+                  </button>
+                )}
+              </div>
+            )}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <label style={{ fontSize: '0.9rem', color: '#666' }}>{t.languageLabel}</label>
+              <select
               name="preferred_language"
               value={formData.preferred_language}
               onChange={handleChange}
@@ -191,7 +230,8 @@ function TravelForm({ onSubmit }) {
             </select>
           </div>
         </div>
-        
+      </div>
+
         <form onSubmit={handleSubmit} className="travel-form">
           <div className="form-section">
             <h2>{t.requiredInfo}</h2>

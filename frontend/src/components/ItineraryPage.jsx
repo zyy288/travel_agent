@@ -195,7 +195,7 @@ const translations = {
   },
 }
 
-function ItineraryPage({ formData, sessionId, onSaveSessionId, onClearSession, onBack, onNewRequest }) {
+function ItineraryPage({ formData, sessionId, userId, onSaveSessionId, onClearSession, onBack, onNewRequest }) {
   const [loading, setLoading] = useState(true)
   const [currentStep, setCurrentStep] = useState('starting')
   const [itinerary, setItinerary] = useState('')
@@ -248,10 +248,11 @@ function ItineraryPage({ formData, sessionId, onSaveSessionId, onClearSession, o
         setLoading(true)
         setError(null)
 
-        // 构建请求数据，包含 session_id
+        // 构建请求数据，包含 session_id 和 user_id
         const requestData = {
           ...formData,
           session_id: sessionId,
+          user_id: userId || undefined,
         }
 
         const response = await fetch('/api/travel', {
@@ -410,6 +411,7 @@ function ItineraryPage({ formData, sessionId, onSaveSessionId, onClearSession, o
           user_request: modification,
           deep_thinking: formData?.deep_thinking || false,
           session_id: sessionId,  // 传递 session_id
+          user_id: userId || undefined,  // 传递 user_id
           preferred_language: formData?.preferred_language || 'zh',  // 传递语言偏好
         }),
       })
