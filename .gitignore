@@ -187,3 +187,31 @@ frontend/dist-ssr/
 uv.lock
 .langgraph_api/
 .claude/
+
+# Project-specific ignores
+# Test and debug files (keep tests/ directory for official tests)
+test-*.py
+test_*.py
+*_test.py
+*_output.txt
+*_output.json
+verify_*.py
+example_usage_*.py
+plot_*.py
+
+# Output directories
+itinerary_comparisons/
+model_score_analysis/
+workflow_comparison_results/
+
+# Temporary images (user-generated)
+static/images/*.jpg
+static/images/*.png
+
+# Chinese intermediate docs
+*.md
+!README.md
+!README_FRONTEND.md
+!README_DEPLOYMENT.md
+!WORKFLOW_DIAGRAM.md
+!行程评估系统评分机制详解*.md
